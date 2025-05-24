@@ -8,7 +8,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.sam.sams_grenades.SamsGrenades;
 
-public class RegisterCustomEntity {
+public class ModEntities {
 
 
     public static void register(IEventBus bus){
@@ -23,5 +23,10 @@ public class RegisterCustomEntity {
 //                    .clientTrackingRange(10)
 //                    .updateInterval(1)
 //                    .build("falling_chest"));
+
+    public static final RegistryObject<EntityType<HEGrenadeEntity>> HE_GRENADE = ENTITIES.register("he_grenade",
+        () -> EntityType.Builder.<HEGrenadeEntity>of(HEGrenadeEntity::new, MobCategory.MISC)
+                .sized(0.1F, 0.1F)
+                .build("he_grenade"));
 
 }

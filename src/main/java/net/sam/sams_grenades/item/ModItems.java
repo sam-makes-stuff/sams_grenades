@@ -1,0 +1,25 @@
+package net.sam.sams_grenades.item;
+
+import net.minecraft.world.item.Item;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+import net.sam.sams_grenades.SamsGrenades;
+
+public class ModItems {
+
+    public static final DeferredRegister<Item> ITEMS =
+            DeferredRegister.create(ForgeRegistries.ITEMS, SamsGrenades.MOD_ID);
+
+    public static void register(IEventBus bus){
+        ITEMS.register(bus);
+    }
+
+    //////////////////////////////////////////////////////////////////////////////////////////////////////
+    //ADD ITEMS BELOW
+
+    public static final RegistryObject<Item> HE_GRENADE = ITEMS.register("he_grenade",
+            () -> new HEGrenadeItem(new Item.Properties()));
+
+}

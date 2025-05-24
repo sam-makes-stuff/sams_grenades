@@ -2,6 +2,7 @@ package net.sam.sams_grenades;
 
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
@@ -17,8 +18,8 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 import net.sam.sams_grenades.command.CommandInit;
 import net.sam.sams_grenades.config.CommonConfig;
-import net.sam.sams_grenades.entity.RegisterCustomEntity;
-import net.sam.sams_grenades.client.FallingChestRenderer;
+import net.sam.sams_grenades.entity.ModEntities;
+import net.sam.sams_grenades.item.ModItems;
 import net.sam.sams_grenades.networking.ModPackets;
 import org.slf4j.Logger;
 
@@ -27,7 +28,7 @@ import org.slf4j.Logger;
 public class SamsGrenades
 {
     // Define mod id in a common place for everything to reference
-    public static final String MOD_ID = "sams_airdrops";
+    public static final String MOD_ID = "sams_grenades";
     // Directly reference a slf4j logger
     private static final Logger LOGGER = LogUtils.getLogger();
     public SamsGrenades()
@@ -37,12 +38,13 @@ public class SamsGrenades
         IEventBus forgeEventBus = MinecraftForge.EVENT_BUS;
 
         forgeEventBus.addListener(CommandInit::register);
-        RegisterCustomEntity.register(modEventBus);
-
+        ModEntities.register(modEventBus);
+        ModItems.register(modEventBus);
+        ModCreativeModTabs.register(modEventBus);
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
 
-        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, CommonConfig.SPEC, "sams_airdrops-common.toml");
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, CommonConfig.SPEC, "sams_grenades-common.toml");
 
         // Register ourselves for server and other game events we are interested in
         MinecraftForge.EVENT_BUS.register(this);
@@ -77,9 +79,7 @@ public class SamsGrenades
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event)
         {
-            event.enqueueWork(() -> {
-                EntityRenderers.register(RegisterCustomEntity.FALLING_CHEST.get(), FallingChestRenderer::new);
-            });
+            EntityRenderers.register(ModEntities.HE_GRENADE.get(), ThrownItemRenderer::new);
         }
     }
 
