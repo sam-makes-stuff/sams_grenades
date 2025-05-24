@@ -1,0 +1,27 @@
+package net.sam.sams_grenades.entity;
+
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+import net.sam.sams_grenades.SamsGrenades;
+
+public class RegisterCustomEntity {
+
+
+    public static void register(IEventBus bus){
+        ENTITIES.register(bus);
+    }
+
+    public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, SamsGrenades.MOD_ID);
+
+//    public static final RegistryObject<EntityType<FallingChestEntity>> FALLING_CHEST = ENTITIES.register("falling_chest",
+//            () -> EntityType.Builder.<FallingChestEntity>of(FallingChestEntity::new, MobCategory.MISC)
+//                    .sized(1.0F, 1.0F)
+//                    .clientTrackingRange(10)
+//                    .updateInterval(1)
+//                    .build("falling_chest"));
+
+}

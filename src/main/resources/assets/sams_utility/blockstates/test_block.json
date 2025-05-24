@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "sams_airdrops:block/test_block"
+    }
+  }
+}

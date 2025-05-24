@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "sams_airdrops:block/boss_spawner_block"
+  }
+}
