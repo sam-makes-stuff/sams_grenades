@@ -12,10 +12,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
-import net.minecraftforge.event.level.ExplosionEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import net.sam.sams_grenades.item.ModItems;
 
 public class HEGrenadeEntity extends ThrowableItemProjectile{
@@ -56,13 +55,6 @@ public class HEGrenadeEntity extends ThrowableItemProjectile{
 
             this.level().explode(this, this.getX(), this.getY(), this.getZ(), explosionRadius, Level.ExplosionInteraction.TNT);
             this.discard();
-        }
-    }
-
-    @SubscribeEvent
-    public void onDamage(LivingDamageEvent event){
-        if(event.getSource().getEntity() == this){
-            event.setCanceled(true);
         }
     }
 
@@ -116,9 +108,6 @@ public class HEGrenadeEntity extends ThrowableItemProjectile{
         if(newVel.length() >= 0.02){
             this.level().playSound((Player)null, this.getX(), this.getY(), this.getZ(), SoundEvents.ANVIL_PLACE, SoundSource.PLAYERS, 1.0F, 1.3F );
         }
-        // Stop movement and prevent the grenade from disappearing
-        //this.setDeltaMovement(Vec3.ZERO);
-        //this.hasImpulse = false;
     }
 
 }

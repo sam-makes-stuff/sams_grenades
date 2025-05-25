@@ -22,4 +22,7 @@ public class ModItems {
     public static final RegistryObject<Item> HE_GRENADE = ITEMS.register("he_grenade",
             () -> new HEGrenadeItem(new Item.Properties()));
 
+    public static final RegistryObject<Item> SMOKE_GRENADE = ITEMS.register("smoke_grenade",
+            () -> new SmokeGrenadeItem(new Item.Properties()));
+
 }

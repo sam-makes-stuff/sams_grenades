@@ -21,6 +21,7 @@ import net.sam.sams_grenades.config.CommonConfig;
 import net.sam.sams_grenades.entity.ModEntities;
 import net.sam.sams_grenades.item.ModItems;
 import net.sam.sams_grenades.networking.ModPackets;
+import net.sam.sams_grenades.particle.ModParticles;
 import org.slf4j.Logger;
 
 // The value here should match an entry in the META-INF/mods.toml file
@@ -40,6 +41,7 @@ public class SamsGrenades
         forgeEventBus.addListener(CommandInit::register);
         ModEntities.register(modEventBus);
         ModItems.register(modEventBus);
+        ModParticles.register(modEventBus);
         ModCreativeModTabs.register(modEventBus);
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
@@ -80,6 +82,8 @@ public class SamsGrenades
         public static void onClientSetup(FMLClientSetupEvent event)
         {
             EntityRenderers.register(ModEntities.HE_GRENADE.get(), ThrownItemRenderer::new);
+            EntityRenderers.register(ModEntities.SMOKE_GRENADE.get(), ThrownItemRenderer::new);
+
         }
     }
 

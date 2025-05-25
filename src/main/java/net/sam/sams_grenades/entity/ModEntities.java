@@ -29,4 +29,9 @@ public class ModEntities {
                 .sized(0.1F, 0.1F)
                 .build("he_grenade"));
 
+    public static final RegistryObject<EntityType<SmokeGrenadeEntity>> SMOKE_GRENADE = ENTITIES.register("smoke_grenade",
+            () -> EntityType.Builder.<SmokeGrenadeEntity>of(SmokeGrenadeEntity::new, MobCategory.MISC)
+                    .sized(0.1F, 0.1F)
+                    .build("smoke_grenade"));
+
 }
