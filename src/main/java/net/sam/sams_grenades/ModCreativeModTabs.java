@@ -18,6 +18,7 @@ public class ModCreativeModTabs {
                     .title(Component.translatable("creativetab.sams_grenades_tab"))
                     .displayItems((pParameters, pOutput) -> {
                         pOutput.accept(ModItems.HE_GRENADE.get());
+                        pOutput.accept(ModItems.SMOKE_GRENADE.get());
                     })
                     .build());
     public static void register (IEventBus eventBus){

@@ -9,7 +9,7 @@ public class SmokeGrenadeSmokeParticle extends TextureSheetParticle {
 
     public static float radius = 1.0f;
 
-    protected SmokeGrenadeSmokeParticle(ClientLevel level, double x, double y, double z,
+    public SmokeGrenadeSmokeParticle(ClientLevel level, double x, double y, double z,
                                 double xd, double yd, double zd) {
         super(level, x, y, z, xd, yd, zd);
         this.xd = xd;
@@ -35,7 +35,7 @@ public class SmokeGrenadeSmokeParticle extends TextureSheetParticle {
 
     @Override
     public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
+        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
     }
 
     public static class Provider implements ParticleProvider<SimpleParticleType> {
@@ -53,5 +53,12 @@ public class SmokeGrenadeSmokeParticle extends TextureSheetParticle {
             particle.pickSprite(sprites); // required for textures
             return particle;
         }
+
     }
+
+    @Override
+    public boolean shouldCull() {
+        return false; // Always render the particle, even if far away
+    }
+
 }

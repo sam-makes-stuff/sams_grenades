@@ -88,40 +88,22 @@ public class SmokeGrenadeEntity extends ThrowableItemProjectile{
                     if (distanceTo(p) < radius * 0.95){
                         p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0, true, false, false));
                     }
+
+                    for(int i = 0; i < 36; i++){
+                        double angle1 = Math.random() * 2 * Math.PI;
+                        double angle2 = Math.random() * 2 * Math.PI;
+                        double rad = radius + Math.random() * 0.3 * radius;
+                        double x = rad * Math.sin(angle1) * Math.cos(angle2);
+                        double y = rad * Math.sin(angle1) * Math.sin(angle2);
+                        double z = rad * Math.cos(angle1);
+
+                        Vec3 pointOnSphere = new Vec3(x,y,z);
+                        Vec3 pointToSpawnAt = pointOnSphere.add(this.position());
+                        serverLevel.sendParticles(p, ModParticles.SMOKE_GRENADE_SMOKE_PARTICLE.get(),true, pointToSpawnAt.x, pointToSpawnAt.y, pointToSpawnAt.z, 1, 0.0, 0.0, 0.0, 0.0);
+                        serverLevel.sendParticles(p, ParticleTypes.CAMPFIRE_COSY_SMOKE,true, this.getX(),this.getY(),this.getZ(), 1, 0.0, 0.0, 0.0, radius/400.0);
+
+                    }
                 }
-
-                for(int i = 0; i < 36; i++){
-                    double angle1 = Math.random() * 2 * Math.PI;
-                    double angle2 = Math.random() * 2 * Math.PI;
-                    double rad = radius + Math.random() * 0.3 * radius;
-                    double x = rad * Math.sin(angle1) * Math.cos(angle2);
-                    double y = rad * Math.sin(angle1) * Math.sin(angle2);
-                    double z = rad * Math.cos(angle1);
-
-                    Vec3 pointOnSphere = new Vec3(x,y,z);
-                    Vec3 pointToSpawnAt = pointOnSphere.add(this.position());
-                    serverLevel.sendParticles(ModParticles.SMOKE_GRENADE_SMOKE_PARTICLE.get(), pointToSpawnAt.x, pointToSpawnAt.y, pointToSpawnAt.z, 1, 0.0, 0.0, 0.0, 0.0);
-                    serverLevel.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, this.getX(),this.getY(),this.getZ(), 1, 0.0, 0.0, 0.0, radius/400.0);
-//                for(int i = 0; i < (int)(rotSpeed/minStep); i++){
-//                    this.phi -= minStep;
-//                    if(phi >= 2 * Math.PI || phi <= -2 * Math.PI){
-//                        phi = 0;
-//                        theta += minStep;
-//                    }
-//                    double z = radius * Math.sin(theta) * Math.cos(phi);
-//                    double x = radius * Math.sin(theta) * Math.sin(phi);
-//                    double y = radius * Math.cos(theta);
-//
-//                    Vec3 pointOnSphere = new Vec3(x,y,z);
-//                    Vec3 pointOnSphere2 = new Vec3(-x,y,-z);
-//                    Vec3 pointToSpawnAt = pointOnSphere.add(this.position());
-//                    Vec3 pointToSpawnAt2 = pointOnSphere.add(this.position());
-//
-//                    serverLevel.sendParticles(ModParticles.SMOKE_GRENADE_SMOKE_PARTICLE.get(), pointToSpawnAt.x, pointToSpawnAt.y, pointToSpawnAt.z, 1, 0.0, 0.0, 0.0, 0.01);
-//                    serverLevel.sendParticles(ModParticles.SMOKE_GRENADE_SMOKE_PARTICLE.get(), pointToSpawnAt2.x, pointToSpawnAt2.y, pointToSpawnAt2.z, 1, 0.0, 0.0, 0.0, 0.01);
-                }
-
-                //serverLevel.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, this.getX(),this.getY(),this.getZ(), 100, 2.0, 2.0, 2.0, 0.0);
             }
         }
 
