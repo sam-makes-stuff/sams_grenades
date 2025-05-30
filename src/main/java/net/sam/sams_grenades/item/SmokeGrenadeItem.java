@@ -13,7 +13,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
-import net.sam.sams_grenades.entity.HEGrenadeEntity;
 import net.sam.sams_grenades.entity.SmokeGrenadeEntity;
 import org.jetbrains.annotations.Nullable;
 
