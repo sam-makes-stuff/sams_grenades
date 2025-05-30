@@ -39,4 +39,9 @@ public class ModEntities {
                     .sized(0.1F, 0.1F)
                     .build("blizzard_bomb"));
 
+    public static final RegistryObject<EntityType<WarpGrenadeEntity>> WARP_GRENADE = ENTITIES.register("warp_grenade",
+            () -> EntityType.Builder.<WarpGrenadeEntity>of(WarpGrenadeEntity::new, MobCategory.MISC)
+                    .sized(0.1F, 0.1F)
+                    .build("warp_grenade"));
+
 }

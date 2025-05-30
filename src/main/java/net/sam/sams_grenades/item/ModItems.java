@@ -28,4 +28,7 @@ public class ModItems {
     public static final RegistryObject<Item> BLIZZARD_BOMB = ITEMS.register("blizzard_bomb",
             () -> new BlizzardBombItem(new Item.Properties()));
 
+    public static final RegistryObject<Item> WARP_GRENADE = ITEMS.register("warp_grenade",
+            () -> new WarpGrenadeItem(new Item.Properties()));
+
 }

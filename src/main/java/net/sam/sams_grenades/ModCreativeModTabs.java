@@ -20,6 +20,7 @@ public class ModCreativeModTabs {
                         pOutput.accept(ModItems.HE_GRENADE.get());
                         pOutput.accept(ModItems.SMOKE_GRENADE.get());
                         pOutput.accept(ModItems.BLIZZARD_BOMB.get());
+                        pOutput.accept(ModItems.WARP_GRENADE.get());
                     })
                     .build());
     public static void register (IEventBus eventBus){
