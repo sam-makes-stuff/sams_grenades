@@ -1,5 +1,7 @@
 package net.sam.sams_grenades.item;
 
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -14,11 +16,16 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.ThrownTrident;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.sam.sams_grenades.entity.BlizzardBombEntity;
 import net.sam.sams_grenades.entity.HEGrenadeEntity;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 public class HEGrenadeItem extends Item {
     public HEGrenadeItem(Properties pProperties) {
@@ -95,6 +102,22 @@ public class HEGrenadeItem extends Item {
         if (usedTime >= HEGrenadeEntity.maxFuseTime) {
             player.releaseUsingItem(); // force release
         }
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(Component.literal("Explodes")
+                .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.literal(String.format("Radius : %.1f", HEGrenadeEntity.radius))
+                .withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.literal(String.format("Fuse : %.1fs", HEGrenadeEntity.maxFuseTime / 20.0))
+                .withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.literal(String.format("Cookable : Yes"))
+                .withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.literal(String.format("Bounciness : %.1f", HEGrenadeEntity.bounciness))
+                .withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.literal(String.format("Distance Multiplier : %.1f", throwDistanceMult))
+                .withStyle(ChatFormatting.GOLD));
     }
 
 }

@@ -1,5 +1,7 @@
 package net.sam.sams_grenades.item;
 
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -8,9 +10,13 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.sam.sams_grenades.entity.BlizzardBombEntity;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 public class BlizzardBombItem extends Item {
     public BlizzardBombItem(Properties pProperties) {
@@ -73,6 +79,22 @@ public class BlizzardBombItem extends Item {
         if (usedTime >= BlizzardBombEntity.maxFuseTime) {
             player.releaseUsingItem(); // force release
         }
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(Component.literal("Freezes entities and blocks")
+                .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.literal(String.format("Radius : %.1f", BlizzardBombEntity.radius))
+                .withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.literal(String.format("Fuse : %.1fs", BlizzardBombEntity.maxFuseTime / 20.0))
+                .withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.literal(String.format("Cookable : Yes"))
+                .withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.literal(String.format("Bounciness : %.1f", BlizzardBombEntity.bounciness))
+                .withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.literal(String.format("Distance Multiplier : %.1f", throwDistanceMult))
+                .withStyle(ChatFormatting.GOLD));
     }
 
 }

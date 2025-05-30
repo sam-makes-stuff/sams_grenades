@@ -19,8 +19,8 @@ import net.sam.sams_grenades.item.ModItems;
 
 public class HEGrenadeEntity extends ThrowableItemProjectile{
 
-    public static int maxFuseTime = 120;
-    public static float explosionRadius = 6.0f;
+    public static int maxFuseTime = 100;
+    public static float radius = 10.0f;
     public static double bounciness = 0.25;
 
     public int fuseTime = 0;
@@ -53,7 +53,7 @@ public class HEGrenadeEntity extends ThrowableItemProjectile{
     public void explode(){
         if (!this.level().isClientSide()) {
 
-            this.level().explode(this, this.getX(), this.getY(), this.getZ(), explosionRadius, Level.ExplosionInteraction.TNT);
+            this.level().explode(this, this.getX(), this.getY(), this.getZ(), radius, Level.ExplosionInteraction.TNT);
             this.discard();
         }
     }

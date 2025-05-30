@@ -29,7 +29,7 @@ import java.util.List;
 public class WarpGrenadeEntity extends ThrowableItemProjectile{
 
     public static int maxFuseTime = 60;
-    public static double explosionRadius = 10.0;
+    public static double radius = 10.0;
     public static double bounciness = 0.45;
     public static double maxRandomTeleportDistance = 32.0;
     public int fuseTime = 0;
@@ -65,15 +65,15 @@ public class WarpGrenadeEntity extends ThrowableItemProjectile{
 
                 if(this.getOwner() instanceof Player p){
                     p.teleportTo(this.getX(), this.getY(), this.getZ());
-                    p.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0, false, false, true));
-                    p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 160, 0, false, false, true));
+                    p.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 140, 0, false, false, true));
+                    p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 100, 0, false, false, true));
                 }
                 this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 2.0F, 0.5F );
                 this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDERMAN_STARE, SoundSource.PLAYERS, 2.0F, 1.0F );
 
                 randomTeleportNearbyEntities(serverLevel);
 
-                spawnWarpParticles(serverLevel, this.position(), explosionRadius);}
+                spawnWarpParticles(serverLevel, this.position(), radius);}
 
             this.discard();
         }
@@ -91,11 +91,11 @@ public class WarpGrenadeEntity extends ThrowableItemProjectile{
     }
 
     public void randomTeleportNearbyEntities(ServerLevel serverLevel){
-        AABB area = new AABB(this.blockPosition()).inflate(explosionRadius + 1);
+        AABB area = new AABB(this.blockPosition()).inflate(radius + 1);
         List<Entity> nearbyEntities= serverLevel.getEntities(null, area);
         for(Entity entity : nearbyEntities){
             if(entity instanceof LivingEntity e){
-                if((e.getX() - this.getX()) * (e.getX() - this.getX()) + (e.getZ() - this.getZ()) * (e.getZ() - this.getZ()) < explosionRadius * explosionRadius){
+                if((e.getX() - this.getX()) * (e.getX() - this.getX()) + (e.getZ() - this.getZ()) * (e.getZ() - this.getZ()) < radius * radius){
                     if(e.getY() - this.getY() < 3){
                         if(e.isAlive() && e != this.getOwner()){
                             double d0 = e.getX();

@@ -27,7 +27,7 @@ import java.util.List;
 
 public class SmokeGrenadeEntity extends ThrowableItemProjectile{
 
-    public static int maxFuseTime = 100;
+    public static int maxFuseTime = 80;
     public static double bounciness = 0.25;
     public static int duration = 600;
 

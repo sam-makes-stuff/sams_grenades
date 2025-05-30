@@ -10,6 +10,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -20,6 +21,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.sam.sams_grenades.item.ModItems;
@@ -81,11 +83,11 @@ public class BlizzardBombEntity extends ThrowableItemProjectile{
             this.discard();
         }
 
-        if(isSmoking){
+        if(isSmoking) {
             this.currentDuration += 1;
-            if(this.level() instanceof ServerLevel serverLevel) {
+            if (this.level() instanceof ServerLevel serverLevel) {
 
-                serverLevel.sendParticles(ParticleTypes.SNOWFLAKE, this.getX(),this.getY(),this.getZ(), 10, 0.2, 0, 0.2,radius/20.0);
+                serverLevel.sendParticles(ParticleTypes.SNOWFLAKE, this.getX(), this.getY(), this.getZ(), 10, 0.2, 0, 0.2, radius / 20.0);
 
                 BlockPos center = this.blockPosition();
                 int radInt = (int) Math.floor(radius);
@@ -97,11 +99,11 @@ public class BlizzardBombEntity extends ThrowableItemProjectile{
                     if (dx * dx + dz * dz <= radius * radius) {
                         boolean explodable = (serverLevel.getBlockState(pos).getBlock().getExplosionResistance() < 1200 && !serverLevel.getBlockState(pos).isAir());
                         boolean notIce = (serverLevel.getBlockState(pos).is(Blocks.PACKED_ICE) || serverLevel.getBlockState(pos).is(Blocks.ICE) || serverLevel.getBlockState(pos).is(Blocks.WATER));
-                        if(explodable && !notIce){
+                        if (explodable && !notIce) {
                             int ran = serverLevel.random.nextInt(2);
-                            if(ran == 0){
+                            if (ran == 0) {
                                 serverLevel.setBlock(pos, Blocks.PACKED_ICE.defaultBlockState(), 3);
-                            }else{
+                            } else {
                                 serverLevel.setBlock(pos, Blocks.ICE.defaultBlockState(), 3);
                             }
                         }
@@ -109,11 +111,16 @@ public class BlizzardBombEntity extends ThrowableItemProjectile{
                 }
 
 
-                List<ServerPlayer> allPlayers = serverLevel.getServer().getPlayerList().getPlayers();
-                for(ServerPlayer p : allPlayers){
-                    if (distanceTo(p) < radius){
-                        p.setTicksFrozen(145);
-                        p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 2, true, false, false));
+                AABB area = new AABB(this.blockPosition()).inflate(radius + 1);
+                List<Entity> nearbyEntities = serverLevel.getEntities(null, area);
+                for (Entity entity : nearbyEntities) {
+                    if (entity instanceof LivingEntity e) {
+                        if ((e.getX() - this.getX()) * (e.getX() - this.getX()) + (e.getZ() - this.getZ()) * (e.getZ() - this.getZ()) < radius * radius) {
+                            if (e.getY() - this.getY() < 2) {
+                                e.setTicksFrozen(145);
+                                e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 2, true, false, true));
+                            }
+                        }
                     }
                 }
             }
