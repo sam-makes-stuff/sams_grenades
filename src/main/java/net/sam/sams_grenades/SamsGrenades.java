@@ -83,7 +83,7 @@ public class SamsGrenades
         {
             EntityRenderers.register(ModEntities.HE_GRENADE.get(), ThrownItemRenderer::new);
             EntityRenderers.register(ModEntities.SMOKE_GRENADE.get(), ThrownItemRenderer::new);
-
+            EntityRenderers.register(ModEntities.BLIZZARD_BOMB.get(), ThrownItemRenderer::new);
         }
     }
 
