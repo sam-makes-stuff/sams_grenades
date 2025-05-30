@@ -20,7 +20,7 @@ import net.sam.sams_grenades.item.ModItems;
 public class HEGrenadeEntity extends ThrowableItemProjectile{
 
     public static int maxFuseTime = 100;
-    public static float radius = 10.0f;
+    public static float radius = 8.0f;
     public static double bounciness = 0.25;
 
     public int fuseTime = 0;
