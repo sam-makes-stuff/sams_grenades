@@ -12,9 +12,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.sam.sams_grenades.item.ModItems;
-import net.sam.sams_grenades.networking.ModPackets;
-import net.sam.sams_grenades.networking.packet.S2CSpawnParticlePacket;
-import net.sam.sams_grenades.particle.ModParticles;
 import net.sam.sams_grenades.particle.RingParticleOptions;
 import net.sam.sams_grenades.sound.ModSounds;
 import net.sam.sams_grenades.util.OrbitalLaserUtils;
@@ -101,35 +98,19 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
             }
         }
 
-        if(this.chargeTime == 20){
-//            System.out.println("charged 20");
-//            ModPackets.sendToAllClients(new S2CSpawnParticlePacket(ModParticles.RING_PARTICLE.getId(),
-//                    this.getX(),
-//                    this.getY(),
-//                    this.getZ(),
-//                    0,
-//                    0.0,
-//                    0,
-//                    0.0f,
-//                    0.0f,
-//                    0.0f,
-//                    80,
-//                    64.0f));
-        }
-
         if(this.chargeTime >= 20 && !firstRing){
             this.firstRing = true;
-            spawnRing(320.0f, maxChargeTime - 20 + maxDuration, -0.02f, ringHeight + ringSpacing * 2);
+            spawnRing(320.0f, maxChargeTime - 20 + maxDuration, -0.03f, ringHeight + ringSpacing * 2);
         }
 
         if(this.chargeTime >= 60 && !secondRing){
             this.secondRing = true;
-            spawnRing(192.0f, maxChargeTime - 60 + maxDuration, -0.06f, ringHeight + ringSpacing);
+            spawnRing(192.0f, maxChargeTime - 60 + maxDuration, -0.09f, ringHeight + ringSpacing);
         }
 
         if(this.chargeTime >= 100 && !thirdRing){
             this.thirdRing = true;
-            spawnRing(64.0f, maxChargeTime - 100 + maxDuration, -0.12f, ringHeight);
+            spawnRing(64.0f, maxChargeTime - 100 + maxDuration, -0.18f, ringHeight);
         }
 
     }
@@ -151,10 +132,6 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
         this.activated = true;
         this.setDeltaMovement(Vec3.ZERO);
         this.hasImpulse = false;
-//        if(this.level() instanceof ServerLevel level){
-//            CustomParticleOptions options = new CustomParticleOptions(100, 9999, 1);
-//            level.sendParticles(options, this.)
-//        }
     }
 
     @Override
