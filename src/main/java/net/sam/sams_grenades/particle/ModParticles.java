@@ -21,8 +21,17 @@ public class ModParticles {
     public static final RegistryObject<SimpleParticleType> LASER_PARTICLE =
             PARTICLES.register("laser_particle", () -> new SimpleParticleType(true));
 
-    public static final RegistryObject<SimpleParticleType> LONG_LASER_PARTICLE =
-            PARTICLES.register("long_laser_particle", () -> new SimpleParticleType(true));
+    public static final RegistryObject<ParticleType<LongLaserParticleOptions>> LONG_LASER_PARTICLE =
+            PARTICLES.register("long_laser_particle", () -> {
+                ParticleType<LongLaserParticleOptions> type = new ParticleType<LongLaserParticleOptions>(false, LongLaserParticleOptions.DESERIALIZER) {
+                    @Override
+                    public Codec<LongLaserParticleOptions> codec() {
+                        return LongLaserParticleOptions.codec(this);
+                    }
+                };
+                LongLaserParticleOptions.TYPE = type;
+                return type;
+            });
 
     public static final RegistryObject<ParticleType<RingParticleOptions>> RING_PARTICLE =
             PARTICLES.register("ring_particle", () -> {

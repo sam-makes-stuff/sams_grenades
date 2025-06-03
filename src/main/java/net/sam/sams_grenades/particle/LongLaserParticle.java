@@ -20,14 +20,16 @@ public class LongLaserParticle extends TextureSheetParticle {
     private final Quaternionf fixedOrientation = new Quaternionf();
     public static float radius = 1.0f;
     public int ticks = 0;
+    public float speed;
 
     public LongLaserParticle(ClientLevel level, double x, double y, double z,
-                             double xd, double yd, double zd) {
+                             double xd, double yd, double zd, LongLaserParticleOptions options) {
         super(level, x, y, z, xd, yd, zd);
         this.xd = xd;
-        this.yd = yd + 2;
+        this.yd = yd;
         this.zd = zd;
-        this.lifetime = 100;
+        this.lifetime = options.lifetime;
+        this.speed = options.speed;
         this.quadSize = 16.0f;
         //this.quadSize = 0.4F + level.random.nextFloat() * 0.3F; // SIZE HERE
         this.alpha = 1.0f;
@@ -49,7 +51,7 @@ public class LongLaserParticle extends TextureSheetParticle {
         return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
     }
 
-    public static class Provider implements ParticleProvider<SimpleParticleType> {
+    public static class Provider implements ParticleProvider<LongLaserParticleOptions> {
 
         private final SpriteSet sprites;
 
@@ -58,9 +60,9 @@ public class LongLaserParticle extends TextureSheetParticle {
         }
 
         @Override
-        public Particle createParticle(SimpleParticleType type, ClientLevel level,
+        public Particle createParticle(LongLaserParticleOptions options, ClientLevel level,
                                        double x, double y, double z, double xd, double yd, double zd) {
-            LongLaserParticle particle = new LongLaserParticle(level, x, y, z, xd, yd, zd);
+            LongLaserParticle particle = new LongLaserParticle(level, x, y, z, xd, yd, zd, options);
             particle.pickSprite(sprites);
             return particle;
         }
@@ -148,8 +150,7 @@ public class LongLaserParticle extends TextureSheetParticle {
     public void tick(){
         super.tick();
         this.ticks += 1;
-        this.yd = this.yd * 1.02;
-        this.alpha = 1 - ticks/lifetime;
+        this.yd = speed;
     }
 
     @Override

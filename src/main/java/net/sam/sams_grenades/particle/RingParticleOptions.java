@@ -30,7 +30,7 @@ public class RingParticleOptions implements ParticleOptions {
         return RecordCodecBuilder.create(instance -> instance.group(
                 Codec.FLOAT.fieldOf("quad_size").forGetter(o -> o.quadSize),
                 Codec.INT.fieldOf("lifetime").forGetter(o -> o.lifetime),
-                Codec.FLOAT.fieldOf("quad_size").forGetter(o -> o.quadSize)
+                Codec.FLOAT.fieldOf("rotSpeed").forGetter(o -> o.rotSpeed)
         ).apply(instance, RingParticleOptions::new));
     }
 

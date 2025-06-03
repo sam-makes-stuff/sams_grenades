@@ -14,6 +14,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.sam.sams_grenades.item.ModItems;
+import net.sam.sams_grenades.particle.LongLaserParticleOptions;
 import net.sam.sams_grenades.particle.ModParticles;
 import net.sam.sams_grenades.particle.RingParticleOptions;
 import net.sam.sams_grenades.sound.ModSounds;
@@ -139,8 +140,10 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
             double z = Math.cos(angle) * radius + this.getBlockZ();
 
             List<ServerPlayer> allPlayers = level.getServer().getPlayerList().getPlayers();
+            int lifeTime = maxDuration - duration;
+            LongLaserParticleOptions options = new LongLaserParticleOptions(lifeTime,3);
             for(ServerPlayer p : allPlayers){
-                level.sendParticles(p, ModParticles.LONG_LASER_PARTICLE.get(),true, x, y, z, 1, 0, 0, 0, 0);
+                level.sendParticles(p, options,true, x, y, z, 1, 0, 0, 0, 0);
             }
         }
 
