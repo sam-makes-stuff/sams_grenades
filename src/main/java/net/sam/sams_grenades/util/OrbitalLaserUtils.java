@@ -66,7 +66,6 @@ public class OrbitalLaserUtils {
                 destroyCircle(l, laser);
                 //solidifyLiquids(l, laser, topMost);
                 laserEntities(l, laser, topMost);
-                doParticles(l, laser);
             }
         }
     }
@@ -256,19 +255,6 @@ public class OrbitalLaserUtils {
         BlockPos landPos = BlockPos.containing(pos.x,pos.y,pos.z);
         WorldData.removeSaveBlockCoordinate(landPos, level);
         ModPackets.sendToAllClients(new S2CRemoveOrbitalLaserPacket(landPos));
-    }
-
-    public static void doParticles(ServerLevel level, BlockPos laser){
-        int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING, laser.getX(), laser.getZ()) + 1;
-        double radius = 4.0f * OrbitalLaserUtils.radius / 8.0f;
-        double angle = level.getRandom().nextDouble() * 2 * Math.PI;
-        double x = Math.sin(angle) * radius + laser.getX();
-        double z = Math.cos(angle) * radius + laser.getZ();
-
-        List<ServerPlayer> allPlayers = level.getServer().getPlayerList().getPlayers();
-        for(ServerPlayer p : allPlayers){
-            level.sendParticles(p, ModParticles.LONG_LASER_PARTICLE.get(),true, x, y, z, 1, 0, 0, 0, 0);
-        }
     }
 
     public static void laserEntities(ServerLevel level, BlockPos laser, int topMost){

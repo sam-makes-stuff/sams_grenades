@@ -1,5 +1,6 @@
 package net.sam.sams_grenades.entity;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -9,9 +10,11 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.sam.sams_grenades.item.ModItems;
+import net.sam.sams_grenades.particle.ModParticles;
 import net.sam.sams_grenades.particle.RingParticleOptions;
 import net.sam.sams_grenades.sound.ModSounds;
 import net.sam.sams_grenades.util.OrbitalLaserUtils;
@@ -90,6 +93,7 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
         }
         if(this.blasting){
             this.duration += 1;
+            doParticles();
             if(this.duration >= maxDuration){
                 if(this.level() instanceof ServerLevel serverLevel){
                     OrbitalLaserUtils.removeOrbitalLaser(serverLevel, this.summonedPos);
@@ -124,6 +128,22 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
                 level.sendParticles(p, options, true,this.getX(), this.getY() + yOffset, this.getZ(), 1, 0,0,0,0);
             }
         }
+    }
+
+    public void doParticles(){
+        if(this.level() instanceof ServerLevel level){
+            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING, this.getBlockX(), this.getBlockZ()) + 1;
+            double radius = 4.0f * OrbitalLaserUtils.radius / 8.0f;
+            double angle = level.getRandom().nextDouble() * 2 * Math.PI;
+            double x = Math.sin(angle) * radius + this.getBlockX();
+            double z = Math.cos(angle) * radius + this.getBlockZ();
+
+            List<ServerPlayer> allPlayers = level.getServer().getPlayerList().getPlayers();
+            for(ServerPlayer p : allPlayers){
+                level.sendParticles(p, ModParticles.LONG_LASER_PARTICLE.get(),true, x, y, z, 1, 0, 0, 0, 0);
+            }
+        }
+
     }
 
     @Override
