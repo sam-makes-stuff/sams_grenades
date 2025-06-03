@@ -12,5 +12,7 @@ public class CommandInit {
 
         CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
 
+        SummonOrbitalLaserCommand.register(dispatcher);
+        ClearOrbitalLasersCommand.register(dispatcher);
     }
 }

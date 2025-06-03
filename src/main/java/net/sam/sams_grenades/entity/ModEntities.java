@@ -44,4 +44,8 @@ public class ModEntities {
                     .sized(0.1F, 0.1F)
                     .build("warp_grenade"));
 
+    public static final RegistryObject<EntityType<StrangeContraptionEntity>> STRANGE_CONTRAPTION = ENTITIES.register("strange_contraption",
+            () -> EntityType.Builder.<StrangeContraptionEntity>of(StrangeContraptionEntity::new, MobCategory.MISC)
+                    .sized(0.1F, 0.1F)
+                    .build("strange_contraption"));
 }

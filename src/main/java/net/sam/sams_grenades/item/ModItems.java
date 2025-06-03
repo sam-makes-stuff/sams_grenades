@@ -31,4 +31,6 @@ public class ModItems {
     public static final RegistryObject<Item> WARP_GRENADE = ITEMS.register("warp_grenade",
             () -> new WarpGrenadeItem(new Item.Properties()));
 
+    public static final RegistryObject<Item> STRANGE_CONTRAPTION = ITEMS.register("strange_contraption",
+            () -> new StrangeContraptionItem(new Item.Properties()));
 }

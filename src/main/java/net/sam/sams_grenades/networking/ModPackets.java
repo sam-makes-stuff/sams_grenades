@@ -6,6 +6,10 @@ import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 import net.sam.sams_grenades.SamsGrenades;
+import net.sam.sams_grenades.networking.packet.S2CClearOrbitalLasersPacket;
+import net.sam.sams_grenades.networking.packet.S2CNewOrbitalLaserPacket;
+import net.sam.sams_grenades.networking.packet.S2CRemoveOrbitalLaserPacket;
+import net.sam.sams_grenades.networking.packet.S2CSpawnParticlePacket;
 
 public class ModPackets {
 
@@ -29,17 +33,29 @@ public class ModPackets {
     }
 
     public static void registerClient(){
-//        INSTANCE.registerMessage(id, S2CNewAirdropPacket.class,
-//                S2CNewAirdropPacket::encode,
-//                S2CNewAirdropPacket::decode,
-//                S2CNewAirdropPacket::handle);
-//        id++;
-//
-//        INSTANCE.registerMessage(id, S2CClearAirdropsPacket.class,
-//                S2CClearAirdropsPacket::encode,
-//                S2CClearAirdropsPacket::decode,
-//                S2CClearAirdropsPacket::handle);
-//        id++;
+        INSTANCE.registerMessage(id, S2CNewOrbitalLaserPacket.class,
+                S2CNewOrbitalLaserPacket::encode,
+                S2CNewOrbitalLaserPacket::decode,
+                S2CNewOrbitalLaserPacket::handle);
+        id++;
+
+        INSTANCE.registerMessage(id, S2CClearOrbitalLasersPacket.class,
+                S2CClearOrbitalLasersPacket::encode,
+                S2CClearOrbitalLasersPacket::decode,
+                S2CClearOrbitalLasersPacket::handle);
+        id++;
+
+        INSTANCE.registerMessage(id, S2CRemoveOrbitalLaserPacket.class,
+                S2CRemoveOrbitalLaserPacket::encode,
+                S2CRemoveOrbitalLaserPacket::decode,
+                S2CRemoveOrbitalLaserPacket::handle);
+        id++;
+
+        INSTANCE.registerMessage(id, S2CSpawnParticlePacket.class,
+                S2CSpawnParticlePacket::encode,
+                S2CSpawnParticlePacket::decode,
+                S2CSpawnParticlePacket::handle);
+        id++;
     }
 
 

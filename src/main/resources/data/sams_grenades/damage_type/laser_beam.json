@@ -1,0 +1,10 @@
+{
+  "message_id": "laser_beam",
+  "exhaustion": 0.1,
+  "scaling": "never",
+  "effects": "hurt",
+  "death_message_type": "default",
+  "bypasses_armor": true,
+  "bypasses_magic": true,
+  "bypasses_invulnerability": true
+}

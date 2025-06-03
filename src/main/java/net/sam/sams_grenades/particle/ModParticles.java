@@ -1,5 +1,6 @@
 package net.sam.sams_grenades.particle;
 
+import com.mojang.serialization.Codec;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -16,6 +17,24 @@ public class ModParticles {
 
     public static final RegistryObject<SimpleParticleType> SMOKE_GRENADE_SMOKE_PARTICLE =
             PARTICLES.register("smoke_grenade_smoke_particle", () -> new SimpleParticleType(true));
+
+    public static final RegistryObject<SimpleParticleType> LASER_PARTICLE =
+            PARTICLES.register("laser_particle", () -> new SimpleParticleType(true));
+
+    public static final RegistryObject<SimpleParticleType> LONG_LASER_PARTICLE =
+            PARTICLES.register("long_laser_particle", () -> new SimpleParticleType(true));
+
+    public static final RegistryObject<ParticleType<RingParticleOptions>> RING_PARTICLE =
+            PARTICLES.register("ring_particle", () -> {
+                ParticleType<RingParticleOptions> type = new ParticleType<RingParticleOptions>(false, RingParticleOptions.DESERIALIZER) {
+                    @Override
+                    public Codec<RingParticleOptions> codec() {
+                        return RingParticleOptions.codec(this);
+                    }
+                };
+                RingParticleOptions.TYPE = type;
+                return type;
+            });
 
     public static void register(IEventBus bus){
         PARTICLES.register(bus);

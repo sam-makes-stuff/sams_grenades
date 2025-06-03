@@ -1,9 +1,12 @@
 package net.sam.sams_grenades;
 
 import com.mojang.logging.LogUtils;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
@@ -22,12 +25,14 @@ import net.sam.sams_grenades.entity.ModEntities;
 import net.sam.sams_grenades.item.ModItems;
 import net.sam.sams_grenades.networking.ModPackets;
 import net.sam.sams_grenades.particle.ModParticles;
+import net.sam.sams_grenades.sound.ModSounds;
 import org.slf4j.Logger;
 
 // The value here should match an entry in the META-INF/mods.toml file
 @Mod(SamsGrenades.MOD_ID)
 public class SamsGrenades
 {
+
     // Define mod id in a common place for everything to reference
     public static final String MOD_ID = "sams_grenades";
     // Directly reference a slf4j logger
@@ -43,6 +48,7 @@ public class SamsGrenades
         ModItems.register(modEventBus);
         ModParticles.register(modEventBus);
         ModCreativeModTabs.register(modEventBus);
+        ModSounds.register(modEventBus);
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
 
@@ -85,8 +91,8 @@ public class SamsGrenades
             EntityRenderers.register(ModEntities.SMOKE_GRENADE.get(), ThrownItemRenderer::new);
             EntityRenderers.register(ModEntities.BLIZZARD_BOMB.get(), ThrownItemRenderer::new);
             EntityRenderers.register(ModEntities.WARP_GRENADE.get(), ThrownItemRenderer::new);
+            EntityRenderers.register(ModEntities.STRANGE_CONTRAPTION.get(), ThrownItemRenderer::new);
         }
+
     }
-
-
 }
