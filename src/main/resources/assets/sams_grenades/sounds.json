@@ -3,7 +3,7 @@
     "sounds": [
       {
         "name": "sams_grenades:custom/laser",
-        "attenuation_distance": 128
+        "attenuation_distance": 32
       }
     ]
   }

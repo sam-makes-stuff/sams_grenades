@@ -1,10 +1,15 @@
 package net.sam.sams_grenades.entity;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -33,7 +38,6 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
     public int chargeTime = 0;
     public static int maxDuration = 5 * 20;
     public int duration = 0;
-    public static double bounciness = 0.25;
     public boolean activated = false;
     public boolean blasting = false;
 
@@ -43,7 +47,19 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
     public static int radius = 16;
     public static final double chance = 0.5;
 
-    public Vec3 summonedPos;
+    private static final EntityDataAccessor<Integer> DATA_DURATION_ID =
+            SynchedEntityData.defineId(StrangeContraptionEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_CHARGETIME_ID =
+            SynchedEntityData.defineId(StrangeContraptionEntity.class, EntityDataSerializers.INT);
+
+    private static final EntityDataAccessor<Boolean> DATA_ACTIVATED_ID =
+            SynchedEntityData.defineId(StrangeContraptionEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> DATA_BLASTING_ID =
+            SynchedEntityData.defineId(StrangeContraptionEntity.class, EntityDataSerializers.BOOLEAN);
+
+    public int summonedX;
+    public int summonedY;
+    public int summonedZ;
 
     public StrangeContraptionEntity(EntityType<? extends ThrowableItemProjectile> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
@@ -68,79 +84,87 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
 
     @Override
     public void tick(){
+        if(this.level() instanceof ServerLevel level){
+            System.out.println(this.duration);
+            System.out.println(this.chargeTime);
+            System.out.println(this.blasting);
+            super.tick();
+            this.setDeltaMovement(this.getDeltaMovement().scale(1.0/0.99));
+            if(this.activated){
+                this.setDeltaMovement(Vec3.ZERO);
+                this.hasImpulse = false;
+                this.chargeTime += 1;
+                if(this.level() instanceof ServerLevel serverLevel){
 
-        super.tick();
-        this.setDeltaMovement(this.getDeltaMovement().scale(1.0/0.99));
-        if(this.activated){
-            this.setDeltaMovement(Vec3.ZERO);
-            this.hasImpulse = false;
-            this.chargeTime += 1;
-            if(this.level() instanceof ServerLevel serverLevel){
-
-                double speed = serverLevel.getGameTime() * 0.5;
-                float red = 1.0f;
-                float green = 0.65f * (float)((Math.sin(speed)) * (Math.sin(speed)));
-                float blue = 0.0f;
-                DustParticleOptions dust = new DustParticleOptions(new Vec3(red, green, blue).toVector3f(), 2.0f);
-                List<ServerPlayer> allPlayers = serverLevel.getServer().getPlayerList().getPlayers();
-                for(ServerPlayer p : allPlayers){
-                    serverLevel.sendParticles(p, dust, true, this.getX(), this.getY(), this.getZ(), 25, 0.2 , 10, 0.2, 1);
-                }
-            }
-        }
-        if(this.chargeTime >= maxChargeTime && activated){
-            if(this.level() instanceof ServerLevel serverLevel){
-                OrbitalLaserUtils.summonOrbitalLaser(serverLevel, this.position());
-                this.summonedPos = this.position();
-                this.activated = false;
-                this.blasting = true;
-                this.setInvisible(true);
-                serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(), ModSounds.LASER.get(), SoundSource.PLAYERS, 2.0f, 1.0f);
-            }
-        }
-        if(this.blasting){
-            this.duration += 1;
-            doParticles();
-
-            if(this.level() instanceof ServerLevel serverLevel){
-                int topMost = -100;
-                for (int i = -radius; i < radius + 1; i++) {
-                    for (int j = -radius; j < radius + 1; j++) {
-                        BlockPos pos = new BlockPos(this.getBlockX() + i, 0, this.getBlockZ() + j);
-                        int top = serverLevel.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ()) - 1;
-                        if (top > topMost) {
-                            topMost = top;
-                        }
+                    double speed = serverLevel.getGameTime() * 0.5;
+                    float red = 1.0f;
+                    float green = 0.65f * (float)((Math.sin(speed)) * (Math.sin(speed)));
+                    float blue = 0.0f;
+                    DustParticleOptions dust = new DustParticleOptions(new Vec3(red, green, blue).toVector3f(), 2.0f);
+                    List<ServerPlayer> allPlayers = serverLevel.getServer().getPlayerList().getPlayers();
+                    for(ServerPlayer p : allPlayers){
+                        serverLevel.sendParticles(p, dust, true, this.getX(), this.getY(), this.getZ(), 25, 0.2 , 10, 0.2, 1);
                     }
                 }
-                BlockPos posCenter = new BlockPos(this.getBlockX(), topMost, this.getBlockZ());
-                destroyBlockAtPos(serverLevel, posCenter);
-                destroyCircle(serverLevel, posCenter);
             }
-
-
-            if(this.duration >= maxDuration){
+            if(this.chargeTime >= maxChargeTime && activated){
                 if(this.level() instanceof ServerLevel serverLevel){
-                    OrbitalLaserUtils.removeOrbitalLaser(serverLevel, this.summonedPos);
-                    this.discard();
+                    OrbitalLaserUtils.summonOrbitalLaser(serverLevel, this.position());
+                    this.summonedX = this.getBlockX();
+                    this.summonedY = this.getBlockY();
+                    this.summonedZ = this.getBlockZ();
+                    this.activated = false;
+                    this.blasting = true;
+                    this.setInvisible(true);
+                    serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(), ModSounds.LASER.get(), SoundSource.PLAYERS, 64.0f, 1.0f);
                 }
             }
+            if(this.blasting){
+                this.duration += 1;
+                doParticles();
+
+                if(this.level() instanceof ServerLevel serverLevel){
+                    int topMost = -100;
+                    for (int i = -radius; i < radius + 1; i++) {
+                        for (int j = -radius; j < radius + 1; j++) {
+                            BlockPos pos = new BlockPos(this.getBlockX() + i, 0, this.getBlockZ() + j);
+                            int top = serverLevel.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ()) - 1;
+                            if (top > topMost) {
+                                topMost = top;
+                            }
+                        }
+                    }
+                    BlockPos posCenter = new BlockPos(this.getBlockX(), topMost, this.getBlockZ());
+                    destroyBlockAtPos(serverLevel, posCenter);
+                    destroyCircle(serverLevel, posCenter);
+                }
+
+
+                if(this.duration >= maxDuration){
+                    if(this.level() instanceof ServerLevel serverLevel){
+                        Vec3 pos = new Vec3(this.summonedX, this.summonedY, this.summonedZ);
+                        OrbitalLaserUtils.removeOrbitalLaser(serverLevel, pos);
+                        this.discard();
+                    }
+                }
+            }
+
+            if(this.chargeTime >= 20 && !firstRing){
+                this.firstRing = true;
+                spawnRing(320.0f, maxChargeTime - 20 + maxDuration, -0.03f, ringHeight + ringSpacing * 2);
+            }
+
+            if(this.chargeTime >= 60 && !secondRing){
+                this.secondRing = true;
+                spawnRing(192.0f, maxChargeTime - 60 + maxDuration, -0.09f, ringHeight + ringSpacing);
+            }
+
+            if(this.chargeTime >= 100 && !thirdRing){
+                this.thirdRing = true;
+                spawnRing(64.0f, maxChargeTime - 100 + maxDuration, -0.18f, ringHeight);
+            }
         }
 
-        if(this.chargeTime >= 20 && !firstRing){
-            this.firstRing = true;
-            spawnRing(320.0f, maxChargeTime - 20 + maxDuration, -0.03f, ringHeight + ringSpacing * 2);
-        }
-
-        if(this.chargeTime >= 60 && !secondRing){
-            this.secondRing = true;
-            spawnRing(192.0f, maxChargeTime - 60 + maxDuration, -0.09f, ringHeight + ringSpacing);
-        }
-
-        if(this.chargeTime >= 100 && !thirdRing){
-            this.thirdRing = true;
-            spawnRing(64.0f, maxChargeTime - 100 + maxDuration, -0.18f, ringHeight);
-        }
 
     }
 
@@ -230,5 +254,32 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
         }else{
             return 0;
         }
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag pCompound) {
+        super.addAdditionalSaveData(pCompound);
+
+        pCompound.putInt("duration", this.duration);
+        pCompound.putInt("chargeTime", this.chargeTime);
+        pCompound.putBoolean("activated", this.activated);
+        pCompound.putBoolean("blasting", this.blasting);
+        pCompound.putInt("summonedX", this.summonedX);
+        pCompound.putInt("summonedY", this.summonedY);
+        pCompound.putInt("summonedZ", this.summonedZ);
+
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag pCompound) {
+        super.readAdditionalSaveData(pCompound);
+        this.duration = pCompound.getInt("duration");
+        this.chargeTime = pCompound.getInt("chargeTime");
+        this.activated = pCompound.getBoolean("activated");
+        this.blasting = pCompound.getBoolean("blasting");
+        this.summonedX = pCompound.getInt("summonedX");
+        this.summonedY = pCompound.getInt("summonedY");
+        this.summonedZ = pCompound.getInt("summonedZ");
+
     }
 }

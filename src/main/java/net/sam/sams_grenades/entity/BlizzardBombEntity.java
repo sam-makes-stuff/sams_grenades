@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -40,10 +41,6 @@ public class BlizzardBombEntity extends ThrowableItemProjectile{
     public boolean isSmoking = false;
 
     public static float radius = 6.0f;
-    private double theta = Math.PI;
-    private double phi = 0.0;
-    private double minStep = 0.3;
-    private double rotSpeed = 1.5;
 
     public BlizzardBombEntity(EntityType<? extends ThrowableItemProjectile> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
@@ -130,7 +127,6 @@ public class BlizzardBombEntity extends ThrowableItemProjectile{
     public int getUseDuration(ItemStack pStack) {
         return 72000;
     }
-
     @Override
     protected void onHitBlock(BlockHitResult result){
         super.onHitBlock(result);
@@ -170,4 +166,19 @@ public class BlizzardBombEntity extends ThrowableItemProjectile{
 
     }
 
+    @Override
+    public void addAdditionalSaveData(CompoundTag pCompound) {
+        super.addAdditionalSaveData(pCompound);
+        pCompound.putBoolean("isSmoking", this.isSmoking);
+        pCompound.putInt("currentDuration", this.currentDuration);
+        pCompound.putInt("fuseTime", this.fuseTime);
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag pCompound) {
+        super.readAdditionalSaveData(pCompound);
+        this.isSmoking = pCompound.getBoolean("isSmoking");
+        this.currentDuration = pCompound.getInt("currentDuration");
+        this.fuseTime = pCompound.getInt("fuseTime");
+    }
 }

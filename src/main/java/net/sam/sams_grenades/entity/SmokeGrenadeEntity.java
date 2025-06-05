@@ -2,6 +2,7 @@ package net.sam.sams_grenades.entity;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -141,6 +142,22 @@ public class SmokeGrenadeEntity extends ThrowableItemProjectile{
             newVel = (vel.subtract(norm.scale(vel.dot(norm)).scale(2))).scale(bounciness);
             this.setDeltaMovement(newVel);
         }
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag pCompound) {
+        super.addAdditionalSaveData(pCompound);
+        pCompound.putBoolean("isSmoking", this.isSmoking);
+        pCompound.putInt("currentDuration", this.currentDuration);
+        pCompound.putInt("fuseTime", this.fuseTime);
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag pCompound) {
+        super.readAdditionalSaveData(pCompound);
+        this.isSmoking = pCompound.getBoolean("isSmoking");
+        this.currentDuration = pCompound.getInt("currentDuration");
+        this.fuseTime = pCompound.getInt("fuseTime");
     }
 
 }

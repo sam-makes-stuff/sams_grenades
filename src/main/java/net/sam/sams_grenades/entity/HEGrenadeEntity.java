@@ -1,6 +1,7 @@
 package net.sam.sams_grenades.entity;
 
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
@@ -107,4 +108,15 @@ public class HEGrenadeEntity extends ThrowableItemProjectile{
         }
     }
 
+    @Override
+    public void addAdditionalSaveData(CompoundTag pCompound) {
+        super.addAdditionalSaveData(pCompound);
+        pCompound.putInt("fuseTime", this.fuseTime);
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag pCompound) {
+        super.readAdditionalSaveData(pCompound);
+        this.fuseTime = pCompound.getInt("fuseTime");
+    }
 }

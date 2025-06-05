@@ -2,6 +2,7 @@ package net.sam.sams_grenades.entity;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -183,6 +184,18 @@ public class WarpGrenadeEntity extends ThrowableItemProjectile{
         if(newVel.length() >= 0.02){
             this.level().playSound((Player)null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDERMAN_HURT, SoundSource.PLAYERS, 1.0F, 1.7F );
         }
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag pCompound) {
+        super.addAdditionalSaveData(pCompound);
+        pCompound.putInt("fuseTime", this.fuseTime);
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag pCompound) {
+        super.readAdditionalSaveData(pCompound);
+        this.fuseTime = pCompound.getInt("fuseTime");
     }
 
 }
