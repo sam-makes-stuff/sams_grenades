@@ -9,6 +9,7 @@ import net.sam.sams_grenades.SamsGrenades;
 import net.sam.sams_grenades.networking.packet.S2CClearOrbitalLasersPacket;
 import net.sam.sams_grenades.networking.packet.S2CNewOrbitalLaserPacket;
 import net.sam.sams_grenades.networking.packet.S2CRemoveOrbitalLaserPacket;
+import net.sam.sams_grenades.networking.packet.S2CScreenShakePacket;
 
 public class ModPackets {
 
@@ -48,6 +49,12 @@ public class ModPackets {
                 S2CRemoveOrbitalLaserPacket::encode,
                 S2CRemoveOrbitalLaserPacket::decode,
                 S2CRemoveOrbitalLaserPacket::handle);
+        id++;
+
+        INSTANCE.registerMessage(id, S2CScreenShakePacket.class,
+                S2CScreenShakePacket::encode,
+                S2CScreenShakePacket::decode,
+                S2CScreenShakePacket::handle);
         id++;
     }
 

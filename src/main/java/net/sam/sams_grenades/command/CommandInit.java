@@ -14,5 +14,6 @@ public class CommandInit {
 
         SummonOrbitalLaserCommand.register(dispatcher);
         ClearOrbitalLasersCommand.register(dispatcher);
+        ScreenShakeCommand.register(dispatcher);
     }
 }

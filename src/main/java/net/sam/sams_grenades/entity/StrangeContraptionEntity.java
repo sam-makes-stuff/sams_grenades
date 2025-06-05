@@ -1,7 +1,10 @@
 package net.sam.sams_grenades.entity;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -10,6 +13,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -36,6 +40,8 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
     public boolean firstRing = false;
     public boolean secondRing = false;
     public boolean thirdRing = false;
+    public static int radius = 16;
+    public static final double chance = 0.5;
 
     public Vec3 summonedPos;
 
@@ -95,6 +101,24 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
         if(this.blasting){
             this.duration += 1;
             doParticles();
+
+            if(this.level() instanceof ServerLevel serverLevel){
+                int topMost = -100;
+                for (int i = -radius; i < radius + 1; i++) {
+                    for (int j = -radius; j < radius + 1; j++) {
+                        BlockPos pos = new BlockPos(this.getBlockX() + i, 0, this.getBlockZ() + j);
+                        int top = serverLevel.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ()) - 1;
+                        if (top > topMost) {
+                            topMost = top;
+                        }
+                    }
+                }
+                BlockPos posCenter = new BlockPos(this.getBlockX(), topMost, this.getBlockZ());
+                destroyBlockAtPos(serverLevel, posCenter);
+                destroyCircle(serverLevel, posCenter);
+            }
+
+
             if(this.duration >= maxDuration){
                 if(this.level() instanceof ServerLevel serverLevel){
                     OrbitalLaserUtils.removeOrbitalLaser(serverLevel, this.summonedPos);
@@ -144,9 +168,9 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
             LongLaserParticleOptions options = new LongLaserParticleOptions(lifeTime,3);
             for(ServerPlayer p : allPlayers){
                 level.sendParticles(p, options,true, x, y, z, 1, 0, 0, 0, 0);
+                level.sendParticles(p, ModParticles.SMOKE_GRENADE_SMOKE_PARTICLE.get(), true, x, y, z, 20, 0, 0, 0, 0.5);
             }
         }
-
     }
 
     @Override
@@ -161,6 +185,50 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
     public void push(double x, double y, double z) {
         if (!activated) {
             super.push(x, y, z);
+        }
+    }
+
+    public static void destroyCircle(ServerLevel level, BlockPos laser){
+        for(int i = -radius; i < radius +1; i++){
+            for(int j = -radius; j < radius +1; j++){
+                if(i * i + j * j < radius * radius){
+
+                    double weight = (chance * (1 - Math.sqrt((i * i + j * j) / (double)(radius * radius))));
+                    if(level.getRandom().nextDouble() < weight){
+                        int x = laser.getX() + i;
+                        int z = laser.getZ() + j;
+                        int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) - 1;
+                        BlockPos testpos = new BlockPos(laser.getX(),level.getHeight(Heightmap.Types.MOTION_BLOCKING, laser.getX(),  laser.getZ()) - 1,  laser.getZ());
+                        String testmessage = level.getBlockState(testpos).getBlock().toString();
+                        List<ServerPlayer> players = level.players();
+                        for(ServerPlayer p : players){
+                            p.displayClientMessage(Component.literal(testmessage).withStyle(ChatFormatting.RED), true);
+                        }
+                        if(!(y < level.getHeight(Heightmap.Types.MOTION_BLOCKING, laser.getX() , laser.getZ()) - 1)){
+                            BlockPos destroyPos = new BlockPos(x,y,z);
+                            destroyBlockAtPos(level, destroyPos);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    public static int destroyBlockAtPos(ServerLevel l, BlockPos pos){
+        boolean breakable = !(l.getBlockState(pos).is(Blocks.BEDROCK) || l.getBlockState(pos).isAir());
+        if (breakable) {
+            if (l.getBlockState(pos).liquid()) {
+                l.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+                return 0;
+            }
+            l.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+
+            if(l.getRandom().nextDouble() < 0.2){
+                l.sendParticles(ParticleTypes.LAVA, pos.getX(), pos.getY(), pos.getZ(),2, 0.5, 0.5, 0.0, 1);
+            }
+            return 1;
+        }else{
+            return 0;
         }
     }
 }

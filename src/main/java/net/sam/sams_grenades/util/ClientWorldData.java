@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.common.Mod;
 import net.sam.sams_grenades.SamsGrenades;
+import net.sam.sams_grenades.client.ScreenShake;
 
 import java.util.ArrayList;
 import java.util.List;

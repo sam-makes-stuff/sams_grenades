@@ -34,7 +34,7 @@ public class OrbitalLaserRenderer {
             float partialTick = event.getPartialTick();
             double x = pos.getX();
             double z = pos.getZ();
-            double y = camera.getEntity().level().getHeight(Heightmap.Types.WORLD_SURFACE, pos.getX(), pos.getZ());
+            double y = camera.getEntity().level().getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ());
             Vec3 camPos = camera.getPosition();
 
             poseStack.pushPose();

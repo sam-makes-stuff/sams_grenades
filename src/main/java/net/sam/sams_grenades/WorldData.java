@@ -26,7 +26,6 @@ public class WorldData extends SavedData {
 
     // Method to add block coordinates to the list
     public void addBlockCoordinate(BlockPos pos) {
-        System.out.println("addBlockCoordinate");
         if(blockCoordinates.size() == 0)
             blockCoordinates.add(pos);
         else {

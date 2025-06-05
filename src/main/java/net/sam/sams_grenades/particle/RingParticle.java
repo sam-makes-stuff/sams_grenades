@@ -12,11 +12,15 @@ import org.joml.Vector3f;
 
 public class RingParticle extends TextureSheetParticle {
 
+    public static float radius = 152.0f; //just the culling hitbox, not the render size
+    public static int fadeInTime = 10;
+    public static int fadeOutTime = 10;
+
     private final Quaternionf fixedOrientation = new Quaternionf();
-    public static float radius = 152.0f;
+
     public int ticks = 0;
-    public float rotation = 0.0f;
     public float rotSpeed;
+
 
     public RingParticle(ClientLevel level, double x, double y, double z,
                         double xd, double yd, double zd, RingParticleOptions options) {
@@ -27,10 +31,8 @@ public class RingParticle extends TextureSheetParticle {
         this.lifetime = options.lifetime;
         this.quadSize = options.quadSize;
         this.rotSpeed = options.rotSpeed;
-        //this.quadSize = 0.4F + level.random.nextFloat() * 0.3F; // SIZE HERE
-        this.alpha = 1.0f;
+        this.alpha = 0.0f; // start invisible, will fade in with tick()
         this.hasPhysics = false;
-        System.out.println(this.sprite);
         this.setBoundingBox(new AABB(
                 this.x - radius, this.y - radius, this.z - radius,
                 this.x + radius, this.y + radius, this.z + radius
@@ -45,7 +47,7 @@ public class RingParticle extends TextureSheetParticle {
 
     @Override
     public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+        return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
     }
 
     public static class Provider implements ParticleProvider<RingParticleOptions> {
@@ -136,6 +138,11 @@ public class RingParticle extends TextureSheetParticle {
         this.ticks += 1;
         this.oRoll = this.roll;
         this.roll += this.rotSpeed;
+        float temp = (float) ticks /fadeInTime;
+        if(temp >= 1.0f){
+            temp = 1.0f;
+        }
+        this.alpha = temp;
     }
 
     @Override
