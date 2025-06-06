@@ -16,9 +16,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.sam.sams_grenades.item.ModItems;
+import net.sam.sams_grenades.networking.ModPackets;
+import net.sam.sams_grenades.networking.packet.S2CScreenShakePacket;
 import net.sam.sams_grenades.particle.LongLaserParticleOptions;
 import net.sam.sams_grenades.particle.ModParticles;
 import net.sam.sams_grenades.particle.RingParticleOptions;
@@ -71,9 +74,6 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
     @Override
     public void tick(){
         if(this.level() instanceof ServerLevel serverLevel){
-            System.out.println(this.duration);
-            System.out.println(this.chargeTime);
-            System.out.println(this.blasting);
             super.tick();
             this.setDeltaMovement(this.getDeltaMovement().scale(1.0/0.99));
             if(this.activated){
@@ -121,7 +121,7 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
                 BlockPos posCenter = new BlockPos(this.getBlockX(), topMost, this.getBlockZ());
                 destroyBlockAtPos(serverLevel, posCenter);
                 destroyCircle(serverLevel, posCenter);
-
+                shakeNearby();
 
 
                 if(this.duration >= maxDuration){
@@ -134,16 +134,19 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
             if(this.chargeTime >= 20 && !firstRing){
                 this.firstRing = true;
                 spawnRing(320.0f, maxChargeTime - 20 + maxDuration, -0.03f, ringHeight + ringSpacing * 2);
+                serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(), ModSounds.CHARGE_2.get(), SoundSource.PLAYERS, 64.0f, 1.3f);
             }
 
             if(this.chargeTime >= 60 && !secondRing){
                 this.secondRing = true;
                 spawnRing(192.0f, maxChargeTime - 60 + maxDuration, -0.09f, ringHeight + ringSpacing);
+                serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(), ModSounds.CHARGE_2.get(), SoundSource.PLAYERS, 64.0f, 1.3f);
             }
 
             if(this.chargeTime >= 100 && !thirdRing){
                 this.thirdRing = true;
                 spawnRing(64.0f, maxChargeTime - 100 + maxDuration, -0.18f, ringHeight);
+                serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(), ModSounds.CHARGE_2.get(), SoundSource.PLAYERS, 64.0f, 1.3f);
             }
         }
 
@@ -164,7 +167,7 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
     public void doParticles(){
         if(this.level() instanceof ServerLevel level){
             int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING, this.getBlockX(), this.getBlockZ()) + 1;
-            double radius = 4.0f * OrbitalLaserUtils.radius / 8.0f;
+            double radius = 4.0f * this.radius / 8.0f;
             double angle = level.getRandom().nextDouble() * 2 * Math.PI;
             double x = Math.sin(angle) * radius + this.getBlockX();
             double z = Math.cos(angle) * radius + this.getBlockZ();
@@ -174,7 +177,7 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
             LongLaserParticleOptions options = new LongLaserParticleOptions(lifeTime,3);
             for(ServerPlayer p : allPlayers){
                 level.sendParticles(p, options,true, x, y, z, 1, 0, 0, 0, 0);
-                level.sendParticles(p, ModParticles.SMOKE_GRENADE_SMOKE_PARTICLE.get(), true, x, y, z, 20, 0, 0, 0, 0.5);
+                level.sendParticles(p, ModParticles.SMOKE_GRENADE_SMOKE_PARTICLE.get(), true, x, y, z, 10, 0, 0, 0, 0.3);
             }
         }
     }
@@ -230,11 +233,33 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
             l.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
 
             if(l.getRandom().nextDouble() < 0.2){
-                l.sendParticles(ParticleTypes.LAVA, pos.getX(), pos.getY(), pos.getZ(),2, 0.5, 0.5, 0.0, 1);
+                l.sendParticles(ParticleTypes.LAVA, pos.getX(), pos.getY(), pos.getZ(),1, 0.5, 0.5, 0.0, 1);
             }
             return 1;
         }else{
             return 0;
+        }
+    }
+
+    public void shakeNearby(){
+        if(this.level() instanceof ServerLevel level){
+
+            List<ServerPlayer> players = level.getServer().getPlayerList().getPlayers();
+            for(ServerPlayer p : players){
+                double xRel = p.getX() - this.getBlockX();
+                double zRel = p.getZ() - this.getBlockZ();
+                double dist = Math.sqrt(xRel * xRel + zRel * zRel);
+                if(dist <= radius){
+                    int intensity = 10;
+                    ModPackets.sendToPlayer(p, new S2CScreenShakePacket(intensity, 1));
+                }else{
+                    int intensity = (int)(10 - ((dist - radius) * 0.5));
+                    if(intensity > 0){
+                        ModPackets.sendToPlayer(p, new S2CScreenShakePacket(intensity, 1));
+                    }
+                }
+            }
+
         }
     }
 

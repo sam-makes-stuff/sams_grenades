@@ -1,20 +1,27 @@
 package net.sam.sams_grenades.client;
 
+import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BeaconRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.FastColor;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.sam.sams_grenades.SamsGrenades;
+import net.sam.sams_grenades.entity.StrangeContraptionEntity;
 import net.sam.sams_grenades.util.ClientWorldData;
 import net.sam.sams_grenades.util.OrbitalLaserUtils;
 
@@ -57,6 +64,22 @@ public class OrbitalLaserRenderer {
         RenderSystem.enableBlend();
     }
 
+    @SubscribeEvent
+    public static void onRender(RenderGuiOverlayEvent.Post event) {
+        for (BlockPos pos : ClientWorldData.blockCoordinates){
+            Player player = Minecraft.getInstance().player;
+            double dist = Math.sqrt((player.getX() - pos.getX()) * (player.getX() - pos.getX()) + (player.getZ() - pos.getZ()) * (player.getZ() - pos.getZ()));
+            if(dist < base_radius){
+                drawOverlay(event.getGuiGraphics(), 10);
+            } else if (dist < StrangeContraptionEntity.radius) {
+                int opacity = (int) (10 - (((dist - base_radius)/(StrangeContraptionEntity.radius - base_radius)) * 10));
+                if(opacity > 0){
+                    drawOverlay(event.getGuiGraphics(), opacity);
+                }
+            }
+        }
+    }
+
     public static void renderBeaconBeam(PoseStack poseStack, MultiBufferSource bufferSource, float partialTick, float[] color, float radius) {
 
         long gameTime = Minecraft.getInstance().level.getGameTime();
@@ -86,6 +109,15 @@ public class OrbitalLaserRenderer {
                 radius,
                 0
         );
+    }
+
+    private static void drawOverlay(GuiGraphics gui, int opacity) {
+        double speed = (double)Minecraft.getInstance().level.getGameTime() * 0.5;
+        int red = (int)(1.0f * 255);
+        int green = (int)(0.65f * (float)((Math.sin(speed)) * (Math.sin(speed))) * 255);
+        int blue = (int)(0.0f * 255);
+        int color = FastColor.ABGR32.color(opacity, red, green,blue);
+        gui.fill(0, 0, gui.guiWidth(), gui.guiHeight(), color);
     }
 }
 

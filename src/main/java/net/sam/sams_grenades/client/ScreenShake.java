@@ -20,6 +20,8 @@ public class ScreenShake {
     private static LinkedList<int[]> shakeSources = new LinkedList<>(); //entries are [shakeIntensity, shakeDuration]
     private static final RandomSource random = RandomSource.create();
 
+    private static float lerpFactor = 0.15f;
+
     private static int currentIntensity;
     private static boolean isShaking;
 
@@ -49,10 +51,6 @@ public class ScreenShake {
     public static void addShakeSource(int intensity, int duration){
         int[] newSource = {intensity, duration};
         shakeSources.add(newSource);
-        System.out.println("Added shakesource");
-        System.out.println(String.format("Intensity : %d", intensity));
-        System.out.println(String.format("Duration : %d", duration));
-        System.out.println(String.format("Shakesources size : %d", shakeSources.size()));
     }
 
     public static void tickShakeSources(){
@@ -96,12 +94,11 @@ public class ScreenShake {
             }
             //System.out.println(timeDif);
             timeSinceLastShake += timeDif;
-            if (timeSinceLastShake >= shakeRate){
+            if (timeSinceLastShake >= shakeRate) {
                 shakeToX = (random.nextFloat() - 0.5f) * 2.0f * currentIntensity;
                 shakeToY = (random.nextFloat() - 0.5f) * 2.0f * currentIntensity;
                 timeSinceLastShake = 0.0;
             }
-            float lerpFactor = 0.10f;
             shakeX = Mth.lerp(lerpFactor, shakeX, shakeToX);
             shakeY = Mth.lerp(lerpFactor, shakeY, shakeToY);
             shakeZ = Mth.lerp(lerpFactor, shakeZ, shakeToZ);
