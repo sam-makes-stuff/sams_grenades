@@ -2,13 +2,18 @@ package net.sam.sams_grenades.entity;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
@@ -46,6 +51,8 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
     public static int radius = 16;
     public static final double chance = 0.5;
 
+    public Holder<DamageType> laserDamage;
+
     public int summonedX;
     public int summonedY;
     public int summonedZ;
@@ -53,6 +60,7 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
     public StrangeContraptionEntity(EntityType<? extends ThrowableItemProjectile> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
         this.setNoGravity(true);
+        laserDamage = this.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.ON_FIRE);
     }
 
     public StrangeContraptionEntity(Level pLevel) {
@@ -63,6 +71,7 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
     public StrangeContraptionEntity(Level pLevel, LivingEntity livingEntity) {
         super(ModEntities.STRANGE_CONTRAPTION.get(), livingEntity, pLevel);
         this.setNoGravity(true);
+        laserDamage = this.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.ON_FIRE);
     }
 
     @Override
@@ -108,21 +117,10 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
                 this.duration += 1;
                 doParticles();
 
-                int topMost = -100;
-                for (int i = -radius; i < radius + 1; i++) {
-                    for (int j = -radius; j < radius + 1; j++) {
-                        BlockPos pos = new BlockPos(this.getBlockX() + i, 0, this.getBlockZ() + j);
-                        int top = serverLevel.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ()) - 1;
-                        if (top > topMost) {
-                            topMost = top;
-                        }
-                    }
-                }
-                BlockPos posCenter = new BlockPos(this.getBlockX(), topMost, this.getBlockZ());
-                destroyBlockAtPos(serverLevel, posCenter);
+                BlockPos posCenter = new BlockPos(this.getBlockX(), serverLevel.getHeight(Heightmap.Types.MOTION_BLOCKING, this.getBlockX(), this.getBlockZ()) - 1, this.getBlockZ());
                 destroyCircle(serverLevel, posCenter);
                 shakeNearby();
-
+                damageNearby(posCenter.getY());
 
                 if(this.duration >= maxDuration){
                     Vec3 pos = new Vec3(this.summonedX, this.summonedY, this.summonedZ);
@@ -262,6 +260,31 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
 
         }
     }
+
+    public void damageNearby(int midPos){
+        if(this.level() instanceof ServerLevel level){
+            AABB box = new AABB(this.getX() - radius, midPos, this.getZ() - radius, this.getX() + radius, 1000, this.getZ() + radius);
+            System.out.println(box);
+            List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, box);
+            for(LivingEntity e : entities){
+                System.out.println("found entity");
+                double xRel = e.getX() - this.getBlockX();
+                double zRel = e.getZ() - this.getBlockZ();
+                if(xRel * xRel + zRel * zRel <= radius * radius){
+                    System.out.println("in range");
+                    DamageSource damageSource = new DamageSource(laserDamage, this.getOwner());
+                    float damage = 2.0f;
+                    if(e.hurt(damageSource, damage)){
+                        System.out.println("damaging");
+                        e.invulnerableTime = 15;
+                        e.setSecondsOnFire(5);
+                        level.sendParticles(ParticleTypes.LAVA, e.getX(), e.getY(), e.getZ(),1, 0.0, 0.0, 0.0, 1);
+                    }
+                }
+            }
+        }
+    }
+
 
     @Override
     public void addAdditionalSaveData(CompoundTag pCompound) {
