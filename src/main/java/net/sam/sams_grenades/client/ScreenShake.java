@@ -42,9 +42,6 @@ public class ScreenShake {
         if(event.phase == TickEvent.Phase.END){
             if (Minecraft.getInstance().player != null && !Minecraft.getInstance().isPaused()) {
                 tickShakeSources();
-                if (isShaking) {
-
-                }
             }
         }
     }
@@ -71,12 +68,14 @@ public class ScreenShake {
             }
             currentIntensity = totalIntensity;
 
+            LinkedList<int[]> nonZeroSources = new LinkedList<>();
             //clear out any shake sources with no duration
             for(int[] source : shakeSources){
-                if(source[1] <= 0){
-                    shakeSources.remove(source);
+                if(source[1] > 0){
+                    nonZeroSources.add(source);
                 }
             }
+            shakeSources = nonZeroSources;
 
         } else{
             isShaking = false;
@@ -95,7 +94,7 @@ public class ScreenShake {
             }else{
                 timeDif = 50 * (currentPartialTick - previousPartialTick); //milliseconds
             }
-            System.out.println(timeDif);
+            //System.out.println(timeDif);
             timeSinceLastShake += timeDif;
             if (timeSinceLastShake >= shakeRate){
                 shakeToX = (random.nextFloat() - 0.5f) * 2.0f * currentIntensity;

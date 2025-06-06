@@ -16,4 +16,5 @@ public class ClientModEvents {
         event.registerSpriteSet(ModParticles.LONG_LASER_PARTICLE.get(), LongLaserParticle.Provider::new);
         event.registerSpriteSet(ModParticles.RING_PARTICLE.get(), RingParticle.Provider::new);
     }
+
 }

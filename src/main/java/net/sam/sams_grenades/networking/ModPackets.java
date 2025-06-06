@@ -6,10 +6,7 @@ import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 import net.sam.sams_grenades.SamsGrenades;
-import net.sam.sams_grenades.networking.packet.S2CClearOrbitalLasersPacket;
-import net.sam.sams_grenades.networking.packet.S2CNewOrbitalLaserPacket;
-import net.sam.sams_grenades.networking.packet.S2CRemoveOrbitalLaserPacket;
-import net.sam.sams_grenades.networking.packet.S2CScreenShakePacket;
+import net.sam.sams_grenades.networking.packet.*;
 
 public class ModPackets {
 
@@ -55,6 +52,12 @@ public class ModPackets {
                 S2CScreenShakePacket::encode,
                 S2CScreenShakePacket::decode,
                 S2CScreenShakePacket::handle);
+        id++;
+
+        INSTANCE.registerMessage(id, S2CFlashbangPacket.class,
+                S2CFlashbangPacket::encode,
+                S2CFlashbangPacket::decode,
+                S2CFlashbangPacket::handle);
         id++;
     }
 
