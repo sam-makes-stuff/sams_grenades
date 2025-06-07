@@ -18,6 +18,9 @@ public class ModParticles {
     public static final RegistryObject<SimpleParticleType> SMOKE_GRENADE_SMOKE_PARTICLE =
             PARTICLES.register("smoke_grenade_smoke_particle", () -> new SimpleParticleType(true));
 
+    public static final RegistryObject<SimpleParticleType> FLASHBANG_FLASH_PARTICLE =
+            PARTICLES.register("flashbang_flash_particle", () -> new SimpleParticleType(true));
+
     public static final RegistryObject<SimpleParticleType> LASER_PARTICLE =
             PARTICLES.register("laser_particle", () -> new SimpleParticleType(true));
 

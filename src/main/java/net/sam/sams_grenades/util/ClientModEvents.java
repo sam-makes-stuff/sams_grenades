@@ -12,9 +12,9 @@ public class ClientModEvents {
     @SubscribeEvent
     public static void onRegisterParticles(RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(ModParticles.SMOKE_GRENADE_SMOKE_PARTICLE.get(), SmokeGrenadeSmokeParticle.Provider::new);
+        event.registerSpriteSet(ModParticles.FLASHBANG_FLASH_PARTICLE.get(), FlashbangFlashParticle.Provider::new);
         event.registerSpriteSet(ModParticles.LASER_PARTICLE.get(), LaserParticle.Provider::new);
         event.registerSpriteSet(ModParticles.LONG_LASER_PARTICLE.get(), LongLaserParticle.Provider::new);
         event.registerSpriteSet(ModParticles.RING_PARTICLE.get(), RingParticle.Provider::new);
     }
-
 }

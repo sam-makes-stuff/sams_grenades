@@ -294,6 +294,9 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
         pCompound.putInt("chargeTime", this.chargeTime);
         pCompound.putBoolean("activated", this.activated);
         pCompound.putBoolean("blasting", this.blasting);
+        pCompound.putBoolean("firstRing", this.firstRing);
+        pCompound.putBoolean("secondRing", this.secondRing);
+        pCompound.putBoolean("thirdRing", this.thirdRing);
         pCompound.putInt("summonedX", this.summonedX);
         pCompound.putInt("summonedY", this.summonedY);
         pCompound.putInt("summonedZ", this.summonedZ);
@@ -307,6 +310,9 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
         this.chargeTime = pCompound.getInt("chargeTime");
         this.activated = pCompound.getBoolean("activated");
         this.blasting = pCompound.getBoolean("blasting");
+        this.firstRing = pCompound.getBoolean("firstRing");
+        this.secondRing = pCompound.getBoolean("secondRing");
+        this.thirdRing = pCompound.getBoolean("thirdRing");
         this.summonedX = pCompound.getInt("summonedX");
         this.summonedY = pCompound.getInt("summonedY");
         this.summonedZ = pCompound.getInt("summonedZ");

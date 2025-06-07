@@ -92,6 +92,7 @@ public class SamsGrenades
             EntityRenderers.register(ModEntities.BLIZZARD_BOMB.get(), ThrownItemRenderer::new);
             EntityRenderers.register(ModEntities.WARP_GRENADE.get(), ThrownItemRenderer::new);
             EntityRenderers.register(ModEntities.STRANGE_CONTRAPTION.get(), ThrownItemRenderer::new);
+            EntityRenderers.register(ModEntities.FLASHBANG.get(), ThrownItemRenderer::new);
         }
 
     }

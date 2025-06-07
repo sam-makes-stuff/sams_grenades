@@ -48,4 +48,9 @@ public class ModEntities {
             () -> EntityType.Builder.<StrangeContraptionEntity>of(StrangeContraptionEntity::new, MobCategory.MISC)
                     .sized(0.1F, 0.1F)
                     .build("strange_contraption"));
+
+    public static final RegistryObject<EntityType<FlashbangEntity>> FLASHBANG = ENTITIES.register("flashbang",
+            () -> EntityType.Builder.<FlashbangEntity>of(FlashbangEntity::new, MobCategory.MISC)
+                    .sized(0.1F, 0.1F)
+                    .build("flashbang"));
 }

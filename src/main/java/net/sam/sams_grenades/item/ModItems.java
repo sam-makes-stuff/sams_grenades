@@ -33,4 +33,7 @@ public class ModItems {
 
     public static final RegistryObject<Item> STRANGE_CONTRAPTION = ITEMS.register("strange_contraption",
             () -> new StrangeContraptionItem(new Item.Properties()));
+
+    public static final RegistryObject<Item> FLASHBANG = ITEMS.register("flashbang",
+            () -> new FlashbangItem(new Item.Properties()));
 }

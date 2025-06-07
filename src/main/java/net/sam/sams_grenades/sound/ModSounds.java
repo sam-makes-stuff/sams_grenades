@@ -20,6 +20,18 @@ public class ModSounds {
     public static final RegistryObject<SoundEvent> CHARGE_2 = SOUND_EVENTS.register("charge_2",
             () ->  SoundEvent.createVariableRangeEvent(new ResourceLocation(SamsGrenades.MOD_ID, "charge_2")));
 
+    public static final RegistryObject<SoundEvent> FLASHBANG_EXPLODE = SOUND_EVENTS.register("flashbang_explode",
+            () ->  SoundEvent.createVariableRangeEvent(new ResourceLocation(SamsGrenades.MOD_ID, "flashbang_explode")));
+
+    public static final RegistryObject<SoundEvent> FLASH_1 = SOUND_EVENTS.register("flash_1",
+            () ->  SoundEvent.createVariableRangeEvent(new ResourceLocation(SamsGrenades.MOD_ID, "flash_1")));
+
+    public static final RegistryObject<SoundEvent> FLASH_3 = SOUND_EVENTS.register("flash_3",
+            () ->  SoundEvent.createVariableRangeEvent(new ResourceLocation(SamsGrenades.MOD_ID, "flash_3")));
+
+    public static final RegistryObject<SoundEvent> FLASH_5 = SOUND_EVENTS.register("flash_5",
+            () ->  SoundEvent.createVariableRangeEvent(new ResourceLocation(SamsGrenades.MOD_ID, "flash_5")));
+
     // Call this from your main mod class's constructor
     public static void register(IEventBus eventBus) {
         SOUND_EVENTS.register(eventBus);

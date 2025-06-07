@@ -25,19 +25,6 @@ public class HEGrenadeItem extends Item {
 
     public static float throwDistanceMult = 0.6f;
 
-//    @Override
-//    public InteractionResultHolder<ItemStack> use(Level pLevel, Player pPlayer, InteractionHand pHand) {
-//        ItemStack itemstack = pPlayer.getItemInHand(pHand);
-//        pLevel.playSound((Player)null, pPlayer.getX(), pPlayer.getY(), pPlayer.getZ(), SoundEvents.SNOWBALL_THROW, SoundSource.NEUTRAL, 0.5F, 0.4F / (pLevel.getRandom().nextFloat() * 0.4F + 0.8F));
-//        if (!pLevel.isClientSide) {
-//            HEGrenadeEntity grenade = new HEGrenadeEntity(pLevel, pPlayer);
-//            grenade.setItem(itemstack);
-//            grenade.shootFromRotation(pPlayer, pPlayer.getXRot(), pPlayer.getYRot(), 0.0F, 1.5F * throwDistanceMult, 1.0F);
-//            pLevel.addFreshEntity(grenade);
-//        }
-//
-//        return InteractionResultHolder.sidedSuccess(itemstack, pLevel.isClientSide());
-//    }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level pLevel, Player pPlayer, InteractionHand pHand) {
