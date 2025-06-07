@@ -30,7 +30,7 @@ public class FlashbangEntity extends ThrowableItemProjectile{
 
     public static int maxFuseTime = 100;
     public static int flashBuildUpTime = 10;
-    public static float radius = 16.0f;
+    public static float radius = 32.0f;
     public static double bounciness = 0.25;
     public static int baseDuration = 60;
     public static int baseFadeTime = 80;

@@ -251,6 +251,11 @@ public class Flashbang {
             Minecraft mc = Minecraft.getInstance();
             LocalPlayer player = mc.player;
             for (FlashbangFlash flash : flashbangFlashes) {
+                double xRel = player.getX() - flash.position.x;
+                double yRel = player.getY() - flash.position.y;
+                double zRel = player.getZ() - flash.position.z;
+
+                if(xRel * xRel + yRel * yRel + zRel * zRel > FlashbangEntity.radius * FlashbangEntity.radius){continue;}
 
                 Vec3 eyePos = player.getEyePosition();
                 BlockHitResult hitResult = player.level().clip(new ClipContext(
