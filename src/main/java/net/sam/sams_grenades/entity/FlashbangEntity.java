@@ -65,7 +65,7 @@ public class FlashbangEntity extends ThrowableItemProjectile{
 
     public void flash(){
         if(this.level() instanceof ServerLevel level){
-            level.playSound(null, this.getX(), this.getY(), this.getZ(), ModSounds.FLASHBANG_EXPLODE.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
+            level.playSound(null, this.getX(), this.getY(), this.getZ(), ModSounds.FLASHBANG_EXPLODE.get(), SoundSource.PLAYERS, 2.0F, 1.0F);
             AABB box = new AABB(this.getX() - radius, this.getY() - radius, this.getZ() - radius, this.getX() + radius, this.getY() + radius, this.getZ() + radius);
             List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, box);
             for(LivingEntity e : entities){
