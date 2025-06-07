@@ -22,7 +22,6 @@ import net.sam.sams_grenades.item.ModItems;
 import net.sam.sams_grenades.networking.ModPackets;
 import net.sam.sams_grenades.networking.packet.S2CFlashbangPacket;
 import net.sam.sams_grenades.networking.packet.S2CNewFlashbangFlashPacket;
-import net.sam.sams_grenades.particle.ModParticles;
 import net.sam.sams_grenades.sound.ModSounds;
 
 import java.util.List;

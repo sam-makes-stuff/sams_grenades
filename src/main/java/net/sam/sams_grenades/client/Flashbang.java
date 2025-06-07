@@ -5,7 +5,6 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.GameRenderer;
@@ -13,16 +12,12 @@ import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.FastColor;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderGuiOverlayEvent;
@@ -33,9 +28,7 @@ import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.common.Mod;
 import net.sam.sams_grenades.SamsGrenades;
 import net.sam.sams_grenades.entity.FlashbangEntity;
-import net.sam.sams_grenades.sound.ModSounds;
 import org.joml.Matrix4f;
-import org.joml.Vector4f;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -50,7 +43,6 @@ public class Flashbang {
     //fadetime in ticks
     private static LinkedList<double[]> flashSources = new LinkedList<>();
     private static final List<FlashbangFlash> flashbangFlashes = new ArrayList<>();
-    private static double lastIntensity;
     private static double currentIntensity;
     private static boolean isFlashed;
 
@@ -181,11 +173,6 @@ public class Flashbang {
         }
     }
 
-    private static void drawOverlay(GuiGraphics gui, int opacity) {
-        int color = FastColor.ABGR32.color(20, 255, 255 ,255);
-        int color2 = FastColor.ABGR32.transparent(color);
-        gui.fill(0, 0, gui.guiWidth(), gui.guiHeight(), color);
-    }
 
     public static void addFlashbangFlash(int entityId){
         Entity e = Minecraft.getInstance().level.getEntity(entityId);

@@ -4,10 +4,10 @@ import com.mojang.serialization.Codec;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
-import net.minecraftforge.fml.common.Mod;
 import net.sam.sams_grenades.SamsGrenades;
 
 @Mod.EventBusSubscriber(modid = "sams_grenades", bus = Mod.EventBusSubscriber.Bus.MOD)

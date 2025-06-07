@@ -1,12 +1,10 @@
 package net.sam.sams_grenades.networking.packet;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.network.NetworkEvent;
 import net.sam.sams_grenades.client.Flashbang;
-import net.sam.sams_grenades.util.ClientWorldData;
 
 import java.util.function.Supplier;
 

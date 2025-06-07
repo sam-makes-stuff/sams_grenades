@@ -17,13 +17,6 @@ public class ModEntities {
 
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, SamsGrenades.MOD_ID);
 
-//    public static final RegistryObject<EntityType<FallingChestEntity>> FALLING_CHEST = ENTITIES.register("falling_chest",
-//            () -> EntityType.Builder.<FallingChestEntity>of(FallingChestEntity::new, MobCategory.MISC)
-//                    .sized(1.0F, 1.0F)
-//                    .clientTrackingRange(10)
-//                    .updateInterval(1)
-//                    .build("falling_chest"));
-
     public static final RegistryObject<EntityType<HEGrenadeEntity>> HE_GRENADE = ENTITIES.register("he_grenade",
         () -> EntityType.Builder.<HEGrenadeEntity>of(HEGrenadeEntity::new, MobCategory.MISC)
                 .sized(0.1F, 0.1F)

@@ -7,9 +7,9 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.registries.ForgeRegistries; // For writeToString
+import net.minecraftforge.registries.ForgeRegistries;
 
-import java.util.Locale; // For writeToString
+import java.util.Locale;
 
 public class RingParticleOptions implements ParticleOptions {
     public static ParticleType<RingParticleOptions> TYPE;
