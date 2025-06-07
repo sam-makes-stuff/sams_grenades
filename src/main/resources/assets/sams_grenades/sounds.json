@@ -19,7 +19,7 @@
     "sounds": [
       {
         "name": "sams_grenades:custom/flashbang_explode",
-        "attenuation_distance": 32
+        "attenuation_distance": 64
       }
     ]
   },
