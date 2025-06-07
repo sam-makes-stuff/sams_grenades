@@ -7,6 +7,7 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -18,6 +19,9 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
@@ -164,7 +168,6 @@ public class Flashbang {
     @SubscribeEvent
     public static void onRender(RenderGuiOverlayEvent.Post event) {
         if (isFlashed) {
-
             RenderSystem.enableBlend();
             RenderSystem.depthMask(true);
             RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
@@ -175,9 +178,6 @@ public class Flashbang {
             gui.blit(FLASHBANG,0,0,gui.guiWidth(),gui.guiHeight(),0,0,16,16,16,16);
             RenderSystem.disableBlend();
             RenderSystem.depthMask(false);
-
-
-
         }
     }
 
@@ -255,17 +255,27 @@ public class Flashbang {
 
     public static void renderFlashbangFlashes(PoseStack poseStack, LevelRenderer levelRenderer, Camera camera, float partialTicks) {
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
+            if(flashbangFlashes.isEmpty()){return;}
             MultiBufferSource.BufferSource bufferSource = Minecraft.getInstance().renderBuffers().bufferSource();
             Vec3 camPos = camera.getPosition();
             RenderSystem.enableBlend();
             RenderSystem.defaultBlendFunc();
             RenderSystem.disableDepthTest();
-
+            Minecraft mc = Minecraft.getInstance();
+            LocalPlayer player = mc.player;
             for (FlashbangFlash flash : flashbangFlashes) {
 
+                Vec3 eyePos = player.getEyePosition();
+                BlockHitResult hitResult = player.level().clip(new ClipContext(
+                        eyePos,
+                        flash.position,
+                        ClipContext.Block.COLLIDER,
+                        ClipContext.Fluid.WATER,
+                        player
+                ));
+                if(hitResult.getType() != HitResult.Type.MISS){continue;}
                 Vec3 pos = flash.position;
 
-                Minecraft mc = Minecraft.getInstance();
                 double fov = mc.options.fov().get();
                 double baseFov = 110.0;
                 double fovScale = fov / baseFov;
