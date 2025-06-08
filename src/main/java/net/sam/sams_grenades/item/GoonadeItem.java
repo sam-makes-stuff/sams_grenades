@@ -66,7 +66,7 @@ public class GoonadeItem extends Item {
 
     @Override
     public UseAnim getUseAnimation(ItemStack stack) {
-        return UseAnim.BRUSH;
+        return UseAnim.SPEAR;
     }
 
     @Override
