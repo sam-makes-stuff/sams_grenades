@@ -73,8 +73,8 @@ public class GoonadeEntity extends ThrowableItemProjectile{
                     double zRel = e.getZ() - this.getZ();
 
 
-                    if (xRel * xRel + yRel * yRel + zRel * zRel <= bounceRadius * bounceRadius) {
-                        e.addEffect(new MobEffectInstance(ModEffects.GOOEY.get(), 60, 0, true, false, true));
+                    if (xRel * xRel + yRel * yRel + zRel * zRel <= (bounceRadius + 1) * (bounceRadius + 1)) {
+                        e.addEffect(new MobEffectInstance(ModEffects.GOOEY.get(), 80, 0, true, false, true));
                     }
                 }
             }
@@ -127,7 +127,7 @@ public class GoonadeEntity extends ThrowableItemProjectile{
                     double xRel = e.getX() - this.getX();
                     double yRel = e.getY() - this.getY();
                     double zRel = e.getZ() - this.getZ();
-                    if (xRel * xRel + yRel * yRel + zRel * zRel <= radius * radius) {
+                    if (xRel * xRel + yRel * yRel + zRel * zRel <= (radius + 1) * (radius + 1)) {
                         e.addEffect(new MobEffectInstance(ModEffects.GOOEY.get(), 200, 0, true, false, true));
                     }
                 }
