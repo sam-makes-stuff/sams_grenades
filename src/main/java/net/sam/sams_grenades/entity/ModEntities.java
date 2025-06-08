@@ -46,4 +46,9 @@ public class ModEntities {
             () -> EntityType.Builder.<FlashbangEntity>of(FlashbangEntity::new, MobCategory.MISC)
                     .sized(0.1F, 0.1F)
                     .build("flashbang"));
+
+    public static final RegistryObject<EntityType<GoonadeEntity>> GOONADE = ENTITIES.register("goonade",
+            () -> EntityType.Builder.<GoonadeEntity>of(GoonadeEntity::new, MobCategory.MISC)
+                    .sized(0.1F, 0.1F)
+                    .build("goonade"));
 }

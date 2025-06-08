@@ -66,7 +66,7 @@ public class HEGrenadeItem extends Item {
 
     @Override
     public UseAnim getUseAnimation(ItemStack stack) {
-        return UseAnim.BOW;
+        return UseAnim.SPEAR;
     }
 
     @Override

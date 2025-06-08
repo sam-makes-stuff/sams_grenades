@@ -17,6 +17,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.sam.sams_grenades.command.CommandInit;
 import net.sam.sams_grenades.config.CommonConfig;
+import net.sam.sams_grenades.effect.ModEffects;
 import net.sam.sams_grenades.entity.ModEntities;
 import net.sam.sams_grenades.item.ModItems;
 import net.sam.sams_grenades.networking.ModPackets;
@@ -45,6 +46,7 @@ public class SamsGrenades
         ModParticles.register(modEventBus);
         ModCreativeModTabs.register(modEventBus);
         ModSounds.register(modEventBus);
+        ModEffects.register(modEventBus);
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
 
@@ -89,6 +91,7 @@ public class SamsGrenades
             EntityRenderers.register(ModEntities.WARP_GRENADE.get(), ThrownItemRenderer::new);
             EntityRenderers.register(ModEntities.STRANGE_CONTRAPTION.get(), ThrownItemRenderer::new);
             EntityRenderers.register(ModEntities.FLASHBANG.get(), ThrownItemRenderer::new);
+            EntityRenderers.register(ModEntities.GOONADE.get(), ThrownItemRenderer::new);
         }
 
     }

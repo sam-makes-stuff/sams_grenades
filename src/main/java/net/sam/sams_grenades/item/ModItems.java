@@ -36,4 +36,7 @@ public class ModItems {
 
     public static final RegistryObject<Item> FLASHBANG = ITEMS.register("flashbang",
             () -> new FlashbangItem(new Item.Properties()));
+
+    public static final RegistryObject<Item> GOONADE = ITEMS.register("goonade",
+            () -> new GoonadeItem(new Item.Properties()));
 }

@@ -44,7 +44,7 @@ public class Flashbang {
     private static LinkedList<double[]> flashSources = new LinkedList<>();
     private static final List<FlashbangFlash> flashbangFlashes = new ArrayList<>();
     private static double currentIntensity;
-    private static boolean isFlashed;
+    public static boolean isFlashed;
 
     private static double decrementRate;
 

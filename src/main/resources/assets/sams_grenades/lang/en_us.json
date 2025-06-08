@@ -5,5 +5,7 @@
   "item.sams_grenades.warp_grenade": "Warp Grenade",
   "item.sams_grenades.strange_contraption": "Strange Contraption",
   "item.sams_grenades.flashbang": "Flashbang",
+  "item.sams_grenades.goonade": "Goonade",
+  "effect.sams_grenades.gooey": "Gooey",
   "creativetab.sams_grenades_tab": "Sam's Grenades"
 }
