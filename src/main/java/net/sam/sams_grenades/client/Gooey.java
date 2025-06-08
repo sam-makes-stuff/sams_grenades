@@ -37,7 +37,7 @@ public class Gooey {
     public static void onRender(RenderGuiOverlayEvent.Pre event) {
         Player player = Minecraft.getInstance().player;
         if(player == null){return;}
-        if (!Flashbang.isFlashed && player.hasEffect(ModEffects.GOOEY.get())) {
+        if (player.hasEffect(ModEffects.GOOEY.get())) {
             if (event.getOverlay().id() != VanillaGuiOverlay.HOTBAR.id()) {return;}
             RenderSystem.enableBlend();
             RenderSystem.depthMask(true);
