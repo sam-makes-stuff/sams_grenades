@@ -1,0 +1,14 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "sams_grenades:item/molotov"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "using": 1
+      },
+      "model": "sams_grenades:item/molotov_lit"
+    }
+  ]
+}

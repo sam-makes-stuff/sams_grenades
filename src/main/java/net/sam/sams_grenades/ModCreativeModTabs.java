@@ -24,6 +24,7 @@ public class ModCreativeModTabs {
                         pOutput.accept(ModItems.STRANGE_CONTRAPTION.get());
                         pOutput.accept(ModItems.FLASHBANG.get());
                         pOutput.accept(ModItems.GOONADE.get());
+                        pOutput.accept(ModItems.MOLOTOV.get());
                     })
                     .build());
     public static void register (IEventBus eventBus){

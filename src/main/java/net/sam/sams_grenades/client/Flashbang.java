@@ -261,54 +261,6 @@ public class Flashbang {
             LocalPlayer player = mc.player;
             for (FlashbangFlash flash : flashbangFlashes) {
                 drawFlashAtPos(flash.position.x, flash.position.y, flash.position.z, player, mc, camera, poseStack, flash.size);
-//                double xRel = player.getX() - flash.position.x;
-//                double yRel = player.getY() - flash.position.y;
-//                double zRel = player.getZ() - flash.position.z;
-//
-//                if(xRel * xRel + yRel * yRel + zRel * zRel > FlashbangEntity.radius * FlashbangEntity.radius){continue;}
-//
-//                Vec3 eyePos = player.getEyePosition();
-//                BlockHitResult hitResult = player.level().clip(new ClipContext(
-//                        eyePos,
-//                        flash.position,
-//                        ClipContext.Block.COLLIDER,
-//                        ClipContext.Fluid.WATER,
-//                        player
-//                ));
-//
-//                boolean transparent = !mc.level.getBlockState(hitResult.getBlockPos()).canOcclude();
-//                if(hitResult.getType() != HitResult.Type.MISS && !transparent){continue;}
-//                Vec3 pos = flash.position;
-//                //System.out.println("show flash");
-//                double fov = mc.options.fov().get();
-//                double baseFov = 110.0;
-//                double fovScale = fov / baseFov;
-//                double distanceToNum = camera.getPosition().distanceTo(pos);
-//                float scale = (float)(0.01 * distanceToNum * fovScale);
-//                poseStack.pushPose();
-//                poseStack.translate(pos.x - camPos.x, pos.y - camPos.y, pos.z - camPos.z);
-//                poseStack.mulPose(Minecraft.getInstance().gameRenderer.getMainCamera().rotation());
-//                poseStack.scale(-scale, -scale, scale);
-//
-//                ////////////// draw the flashbang buildup sprite
-//                RenderSystem.disableCull();
-//                RenderSystem.setShader(GameRenderer::getPositionTexShader);
-//                RenderSystem.setShaderTexture(0, FLASHBANG_FLASH);
-//
-//                Matrix4f matrix = poseStack.last().pose();
-//                BufferBuilder buffer = Tesselator.getInstance().getBuilder();
-//                buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-//                float size = flash.size;
-//                float half = size * 0.5f;
-//                buffer.vertex(matrix, -half, -half, 0).uv(0, 1).endVertex();
-//                buffer.vertex(matrix,  half, -half, 0).uv(1, 1).endVertex();
-//                buffer.vertex(matrix,  half,  half, 0).uv(1, 0).endVertex();
-//                buffer.vertex(matrix, -half,  half, 0).uv(0, 0).endVertex();
-//                BufferUploader.drawWithShader(buffer.end());
-//                RenderSystem.enableCull();
-//                RenderSystem.disableBlend();
-//
-//                poseStack.popPose();
             }
             bufferSource.endBatch();
             RenderSystem.enableDepthTest();        });
@@ -361,9 +313,6 @@ public class Flashbang {
                 RenderSystem.disableBlend();
                 poseStack.popPose();
             }
-
         }
-
-
     }
 }
