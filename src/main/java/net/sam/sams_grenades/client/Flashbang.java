@@ -36,7 +36,7 @@ import java.util.List;
 
 @Mod.EventBusSubscriber(modid = SamsGrenades.MOD_ID, value = Dist.CLIENT)
 public class Flashbang {
-    //entries are [intensity, fadeIntensity, duration, fadeTime]
+    //entries are [intensity, fadeIntensity, duration, fadeTime, x, y, z]
     //intensity 0.0 - 1.0
     //fadeIntensity placeholder which will be decremented
     //duration in ticks
@@ -64,15 +64,15 @@ public class Flashbang {
         }
     }
 
-    public static void addFlashSource(double intensity, double duration, double fadeTime){
-        double[] newSource = {intensity, intensity, duration, fadeTime}; //second intensity is so we can decrement as it fades
+    public static void addFlashSource(double intensity, double duration, double fadeTime, double x, double y, double z){
+        double[] newSource = {intensity, intensity, duration, fadeTime, x, y, z}; //second intensity is so we can decrement as it fades
         flashSources.add(newSource);
 
-        System.out.println("Added flashsource");
-        System.out.println(String.format("Intensity : %f", intensity));
-        System.out.println(String.format("Fade Intensity : %f", intensity));
-        System.out.println(String.format("Duration : %f", duration));
-        System.out.println(String.format("flashsource size : %d", flashSources.size()));
+//        System.out.println("Added flashsource");
+//        System.out.println(String.format("Intensity : %f", intensity));
+//        System.out.println(String.format("Fade Intensity : %f", intensity));
+//        System.out.println(String.format("Duration : %f", duration));
+//        System.out.println(String.format("flashsource size : %d", flashSources.size()));
         if(duration >= 3){
             Minecraft.getInstance().getSoundManager().play(new SimpleSoundInstance(new ResourceLocation(SamsGrenades.MOD_ID, "flash_5"),
                     SoundSource.PLAYERS,
@@ -87,7 +87,7 @@ public class Flashbang {
                     0,
                     true)
             );
-        } else if(duration >= 1.5){
+        } else if(duration >= 2.0){
             Minecraft.getInstance().getSoundManager().play(new SimpleSoundInstance(new ResourceLocation(SamsGrenades.MOD_ID, "flash_3"),
                     SoundSource.PLAYERS,
                     1.0f,
@@ -170,6 +170,7 @@ public class Flashbang {
             gui.blit(FLASHBANG,0,0,gui.guiWidth(),gui.guiHeight(),0,0,16,16,16,16);
             RenderSystem.disableBlend();
             RenderSystem.depthMask(false);
+
         }
     }
 
@@ -211,7 +212,7 @@ public class Flashbang {
             this.size = baseSize * ((age/lifetime) * maxSizeMult);
             //this.size = baseSize;
             //System.out.println(size);
-            System.out.println(age);
+            //System.out.println(age);
             lastPartialTick = currentPartialTick;
         }
 
@@ -237,6 +238,14 @@ public class Flashbang {
                 event.getPartialTick()
         );
 
+//        for(double[] source : flashSources){
+//            Minecraft mc = Minecraft.getInstance();
+//            LocalPlayer player = mc.player;
+//            Camera camera = event.getCamera();
+//            PoseStack poseStack = event.getPoseStack();
+//            drawFlashAtPos(source[4], source[5], source[6], player, mc, camera, poseStack, FlashbangFlash.maxSizeMult * FlashbangFlash.baseSize);
+//        }
+
 
     }
 
@@ -244,30 +253,86 @@ public class Flashbang {
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
             if(flashbangFlashes.isEmpty()){return;}
             MultiBufferSource.BufferSource bufferSource = Minecraft.getInstance().renderBuffers().bufferSource();
-            Vec3 camPos = camera.getPosition();
+            //Vec3 camPos = camera.getPosition();
             RenderSystem.enableBlend();
             RenderSystem.defaultBlendFunc();
             RenderSystem.disableDepthTest();
             Minecraft mc = Minecraft.getInstance();
             LocalPlayer player = mc.player;
             for (FlashbangFlash flash : flashbangFlashes) {
-                double xRel = player.getX() - flash.position.x;
-                double yRel = player.getY() - flash.position.y;
-                double zRel = player.getZ() - flash.position.z;
+                drawFlashAtPos(flash.position.x, flash.position.y, flash.position.z, player, mc, camera, poseStack, flash.size);
+//                double xRel = player.getX() - flash.position.x;
+//                double yRel = player.getY() - flash.position.y;
+//                double zRel = player.getZ() - flash.position.z;
+//
+//                if(xRel * xRel + yRel * yRel + zRel * zRel > FlashbangEntity.radius * FlashbangEntity.radius){continue;}
+//
+//                Vec3 eyePos = player.getEyePosition();
+//                BlockHitResult hitResult = player.level().clip(new ClipContext(
+//                        eyePos,
+//                        flash.position,
+//                        ClipContext.Block.COLLIDER,
+//                        ClipContext.Fluid.WATER,
+//                        player
+//                ));
+//
+//                boolean transparent = !mc.level.getBlockState(hitResult.getBlockPos()).canOcclude();
+//                if(hitResult.getType() != HitResult.Type.MISS && !transparent){continue;}
+//                Vec3 pos = flash.position;
+//                //System.out.println("show flash");
+//                double fov = mc.options.fov().get();
+//                double baseFov = 110.0;
+//                double fovScale = fov / baseFov;
+//                double distanceToNum = camera.getPosition().distanceTo(pos);
+//                float scale = (float)(0.01 * distanceToNum * fovScale);
+//                poseStack.pushPose();
+//                poseStack.translate(pos.x - camPos.x, pos.y - camPos.y, pos.z - camPos.z);
+//                poseStack.mulPose(Minecraft.getInstance().gameRenderer.getMainCamera().rotation());
+//                poseStack.scale(-scale, -scale, scale);
+//
+//                ////////////// draw the flashbang buildup sprite
+//                RenderSystem.disableCull();
+//                RenderSystem.setShader(GameRenderer::getPositionTexShader);
+//                RenderSystem.setShaderTexture(0, FLASHBANG_FLASH);
+//
+//                Matrix4f matrix = poseStack.last().pose();
+//                BufferBuilder buffer = Tesselator.getInstance().getBuilder();
+//                buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+//                float size = flash.size;
+//                float half = size * 0.5f;
+//                buffer.vertex(matrix, -half, -half, 0).uv(0, 1).endVertex();
+//                buffer.vertex(matrix,  half, -half, 0).uv(1, 1).endVertex();
+//                buffer.vertex(matrix,  half,  half, 0).uv(1, 0).endVertex();
+//                buffer.vertex(matrix, -half,  half, 0).uv(0, 0).endVertex();
+//                BufferUploader.drawWithShader(buffer.end());
+//                RenderSystem.enableCull();
+//                RenderSystem.disableBlend();
+//
+//                poseStack.popPose();
+            }
+            bufferSource.endBatch();
+            RenderSystem.enableDepthTest();        });
+    }
 
-                if(xRel * xRel + yRel * yRel + zRel * zRel > FlashbangEntity.radius * FlashbangEntity.radius){continue;}
+    public static void drawFlashAtPos(double x, double y, double z, LocalPlayer player, Minecraft mc, Camera camera, PoseStack poseStack, float size){
+        double xRel = player.getX() - x;
+        double yRel = player.getY() - y;
+        double zRel = player.getZ() - z;
+        Vec3 pos = new Vec3(x,y,z);
+        Vec3 camPos = camera.getPosition();
+        if(xRel * xRel + yRel * yRel + zRel * zRel <= FlashbangEntity.radius * FlashbangEntity.radius){
+            Vec3 eyePos = player.getEyePosition();
+            BlockHitResult hitResult = player.level().clip(new ClipContext(
+                    eyePos,
+                    pos,
+                    ClipContext.Block.COLLIDER,
+                    ClipContext.Fluid.WATER,
+                    player
+            ));
 
-                Vec3 eyePos = player.getEyePosition();
-                BlockHitResult hitResult = player.level().clip(new ClipContext(
-                        eyePos,
-                        flash.position,
-                        ClipContext.Block.COLLIDER,
-                        ClipContext.Fluid.WATER,
-                        player
-                ));
-                if(hitResult.getType() != HitResult.Type.MISS){continue;}
-                Vec3 pos = flash.position;
-
+            boolean transparent = !mc.level.getBlockState(hitResult.getBlockPos()).canOcclude();
+            if(hitResult.getType() == HitResult.Type.MISS || transparent){
+                //System.out.println("show flash");
                 double fov = mc.options.fov().get();
                 double baseFov = 110.0;
                 double fovScale = fov / baseFov;
@@ -278,7 +343,7 @@ public class Flashbang {
                 poseStack.mulPose(Minecraft.getInstance().gameRenderer.getMainCamera().rotation());
                 poseStack.scale(-scale, -scale, scale);
 
-                //////////////
+                ////////////// draw the flashbang buildup sprite
                 RenderSystem.disableCull();
                 RenderSystem.setShader(GameRenderer::getPositionTexShader);
                 RenderSystem.setShaderTexture(0, FLASHBANG_FLASH);
@@ -286,7 +351,6 @@ public class Flashbang {
                 Matrix4f matrix = poseStack.last().pose();
                 BufferBuilder buffer = Tesselator.getInstance().getBuilder();
                 buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-                float size = flash.size;
                 float half = size * 0.5f;
                 buffer.vertex(matrix, -half, -half, 0).uv(0, 1).endVertex();
                 buffer.vertex(matrix,  half, -half, 0).uv(1, 1).endVertex();
@@ -295,10 +359,11 @@ public class Flashbang {
                 BufferUploader.drawWithShader(buffer.end());
                 RenderSystem.enableCull();
                 RenderSystem.disableBlend();
-
                 poseStack.popPose();
             }
-            bufferSource.endBatch();
-            RenderSystem.enableDepthTest();        });
+
+        }
+
+
     }
 }

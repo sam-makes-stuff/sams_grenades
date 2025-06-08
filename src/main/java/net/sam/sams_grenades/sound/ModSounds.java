@@ -30,6 +30,9 @@ public class ModSounds {
     public static final RegistryObject<SoundEvent> FLASH_5 = SOUND_EVENTS.register("flash_5",
             () ->  SoundEvent.createVariableRangeEvent(new ResourceLocation(SamsGrenades.MOD_ID, "flash_5")));
 
+    public static final RegistryObject<SoundEvent> FLASH_BUILDUP = SOUND_EVENTS.register("flash_buildup",
+            () ->  SoundEvent.createVariableRangeEvent(new ResourceLocation(SamsGrenades.MOD_ID, "flash_buildup")));
+
     // Call this from your main mod class's constructor
     public static void register(IEventBus eventBus) {
         SOUND_EVENTS.register(eventBus);

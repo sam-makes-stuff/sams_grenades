@@ -65,7 +65,7 @@ public class FlashbangEntity extends ThrowableItemProjectile{
 
     public void flash(){
         if(this.level() instanceof ServerLevel level){
-            level.playSound(null, this.getX(), this.getY(), this.getZ(), ModSounds.FLASHBANG_EXPLODE.get(), SoundSource.PLAYERS, 2.0F, 1.0F);
+            level.playSound(null, this.getX(), this.getY(), this.getZ(), ModSounds.FLASHBANG_EXPLODE.get(), SoundSource.PLAYERS, 3.0F, 1.0F);
             AABB box = new AABB(this.getX() - radius, this.getY() - radius, this.getZ() - radius, this.getX() + radius, this.getY() + radius, this.getZ() + radius);
             List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, box);
             for(LivingEntity e : entities){
@@ -77,17 +77,17 @@ public class FlashbangEntity extends ThrowableItemProjectile{
                         ClipContext.Fluid.WATER,
                         e
                 ));
-
                 Vec3 look = e.getLookAngle();
                 Vec3 to = (this.position().subtract(e.getEyePosition())).normalize();
+                boolean transparent = !level.getBlockState(hitResult.getBlockPos()).canOcclude();
                 double angle = Math.acos(look.dot(to));
                 double modifierFade = ((1 - minFlashModifier) * (Math.cos(angle/2) * Math.cos(angle/2))) * ((1 - minFlashModifier) * (Math.cos(angle/2) * Math.cos(angle/2))) + minFlashModifier;
                 double modifierFlash = (Math.cos(angle/2) * Math.cos(angle/2)) * (Math.cos(angle/2) * Math.cos(angle/2));
-                if(hitResult.getType() == HitResult.Type.MISS){
+                if(hitResult.getType() == HitResult.Type.MISS || transparent){
                     int duration = (int) (baseDuration * modifierFlash);
                     int fadeTime = (int) (baseFadeTime * modifierFade);
                     if(e instanceof ServerPlayer p){
-                        ModPackets.sendToPlayer(p, new S2CFlashbangPacket(1, duration, fadeTime));
+                        ModPackets.sendToPlayer(p, new S2CFlashbangPacket(1, duration, fadeTime, this.getX(), this.getY(), this.getZ()));
                     }
                 }
             }
@@ -100,7 +100,8 @@ public class FlashbangEntity extends ThrowableItemProjectile{
         super.tick();
         if((fuseTime > maxFuseTime - flashBuildUpTime) && !hasStartedBuildUp){
             hasStartedBuildUp = true;
-            if(this.level().isClientSide()){
+            if(!this.level().isClientSide()){
+                this.level().playSound(null, this.getX(), this.getY(), this.getZ(), ModSounds.FLASH_BUILDUP.get(), SoundSource.PLAYERS, 2.0F, 1.0F );
                 ModPackets.sendToAllClients(new S2CNewFlashbangFlashPacket(this.getId()));
                 System.out.println("SENDING PACKET!!");
             }

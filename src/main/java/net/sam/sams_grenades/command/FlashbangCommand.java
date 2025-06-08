@@ -17,7 +17,7 @@ public class FlashbangCommand {
                 .then(Commands.argument("fadeTime", DoubleArgumentType.doubleArg())
                 .executes(ctx -> {
                     try {
-                        ModPackets.sendToAllClients(new S2CFlashbangPacket(DoubleArgumentType.getDouble(ctx,"intensity"), DoubleArgumentType.getDouble(ctx,"duration"), DoubleArgumentType.getDouble(ctx,"fadeTime")));
+                        ModPackets.sendToAllClients(new S2CFlashbangPacket(DoubleArgumentType.getDouble(ctx,"intensity"), DoubleArgumentType.getDouble(ctx,"duration"), DoubleArgumentType.getDouble(ctx,"fadeTime"),0,0,0));
                         return 1;
                     }catch (Exception e){
                         ctx.getSource().sendFailure(Component.literal(e.getMessage()));

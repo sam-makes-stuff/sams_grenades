@@ -46,5 +46,13 @@
         "attenuation_distance": 32
       }
     ]
+  },
+  "flash_buildup": {
+    "sounds": [
+      {
+        "name": "sams_grenades:custom/flash_buildup",
+        "attenuation_distance": 32
+      }
+    ]
   }
 }
