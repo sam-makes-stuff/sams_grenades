@@ -23,7 +23,7 @@ public class SonicShredderItem extends Item {
         super(pProperties);
     }
 
-    public static float throwDistanceMult = 1.0f;
+    public static float throwDistanceMult = 0.5f;
 
 
     @Override
@@ -50,7 +50,6 @@ public class SonicShredderItem extends Item {
                 pLevel.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SNOWBALL_THROW, SoundSource.PLAYERS, 1.0F, 0.2F);
 
                 SonicShredderEntity grenade = new SonicShredderEntity(pLevel, player);
-                grenade.setFuseTime(useTime);
                 grenade.setItem(pStack);
                 grenade.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 1.5F * throwDistanceMult, 1.0F);
                 pLevel.addFreshEntity(grenade);
