@@ -93,6 +93,7 @@ public class SamsGrenades
             EntityRenderers.register(ModEntities.FLASHBANG.get(), ThrownItemRenderer::new);
             EntityRenderers.register(ModEntities.GOONADE.get(), ThrownItemRenderer::new);
             EntityRenderers.register(ModEntities.MOLOTOV.get(), ThrownItemRenderer::new);
+            EntityRenderers.register(ModEntities.SONIC_SHREDDER.get(), ThrownItemRenderer::new);
         }
 
     }

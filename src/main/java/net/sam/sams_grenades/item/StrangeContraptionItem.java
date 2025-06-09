@@ -86,6 +86,8 @@ public class StrangeContraptionItem extends Item {
                 .withStyle(ChatFormatting.DARK_RED));
         tooltip.add(Component.literal("It pulses with a strange energy")
                 .withStyle(ChatFormatting.DARK_RED));
+        tooltip.add(Component.literal(String.format("Gravity : No", throwDistanceMult))
+                .withStyle(ChatFormatting.GOLD));
     }
 
     @Override

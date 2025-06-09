@@ -42,4 +42,7 @@ public class ModItems {
 
     public static final RegistryObject<Item> MOLOTOV = ITEMS.register("molotov",
             () -> new MolotovItem(new Item.Properties()));
+
+    public static final RegistryObject<Item> SONIC_SHREDDER = ITEMS.register("sonic_shredder",
+            () -> new SonicShredderItem(new Item.Properties()));
 }

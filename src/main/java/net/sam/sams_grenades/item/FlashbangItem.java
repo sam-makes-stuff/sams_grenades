@@ -96,6 +96,8 @@ public class FlashbangItem extends Item {
                 .withStyle(ChatFormatting.GOLD));
         tooltip.add(Component.literal(String.format("Distance Multiplier : %.1f", throwDistanceMult))
                 .withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.literal(String.format("Gravity : Yes", throwDistanceMult))
+                .withStyle(ChatFormatting.GOLD));
     }
 
 }

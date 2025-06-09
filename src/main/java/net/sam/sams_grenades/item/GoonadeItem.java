@@ -84,7 +84,7 @@ public class GoonadeItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("It might be a bit hard to throw")
+        tooltip.add(Component.literal("Bouncy and sticky at the same time")
                 .withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal(String.format("Will explode after bouncing %d times", GoonadeEntity.maxBounces))
                 .withStyle(ChatFormatting.GRAY));
