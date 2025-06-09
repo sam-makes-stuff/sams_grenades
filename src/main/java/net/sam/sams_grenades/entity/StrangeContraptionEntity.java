@@ -82,8 +82,8 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
 
     @Override
     public void tick(){
+        super.tick();
         if(this.level() instanceof ServerLevel serverLevel){
-            super.tick();
             this.setDeltaMovement(this.getDeltaMovement().scale(1.0/0.99));
             if(this.activated){
                 this.setDeltaMovement(Vec3.ZERO);

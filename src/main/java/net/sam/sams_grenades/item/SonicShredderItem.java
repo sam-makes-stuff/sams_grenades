@@ -23,7 +23,7 @@ public class SonicShredderItem extends Item {
         super(pProperties);
     }
 
-    public static float throwDistanceMult = 1.0f;
+    public static float throwDistanceMult = 0.5f;
 
 
     @Override
