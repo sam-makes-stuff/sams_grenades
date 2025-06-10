@@ -19,6 +19,7 @@ import net.sam.sams_grenades.command.CommandInit;
 import net.sam.sams_grenades.config.CommonConfig;
 import net.sam.sams_grenades.effect.ModEffects;
 import net.sam.sams_grenades.entity.ModEntities;
+import net.sam.sams_grenades.entity.renderer.SonicShredderRenderer;
 import net.sam.sams_grenades.item.ModItems;
 import net.sam.sams_grenades.networking.ModPackets;
 import net.sam.sams_grenades.particle.ModParticles;
@@ -93,7 +94,7 @@ public class SamsGrenades
             EntityRenderers.register(ModEntities.FLASHBANG.get(), ThrownItemRenderer::new);
             EntityRenderers.register(ModEntities.GOONADE.get(), ThrownItemRenderer::new);
             EntityRenderers.register(ModEntities.MOLOTOV.get(), ThrownItemRenderer::new);
-            EntityRenderers.register(ModEntities.SONIC_SHREDDER.get(), ThrownItemRenderer::new);
+            EntityRenderers.register(ModEntities.SONIC_SHREDDER.get(), SonicShredderRenderer::new);
         }
 
     }

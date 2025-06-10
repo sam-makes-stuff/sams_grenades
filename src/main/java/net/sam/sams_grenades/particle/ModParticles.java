@@ -48,6 +48,18 @@ public class ModParticles {
                 return type;
             });
 
+    public static final RegistryObject<ParticleType<SonicShredderParticleOptions>> SONIC_SHREDDER_PARTICLE =
+            PARTICLES.register("sonic_shredder_particle", () -> {
+                ParticleType<SonicShredderParticleOptions> type = new ParticleType<SonicShredderParticleOptions>(false, SonicShredderParticleOptions.DESERIALIZER) {
+                    @Override
+                    public Codec<SonicShredderParticleOptions> codec() {
+                        return SonicShredderParticleOptions.codec(this);
+                    }
+                };
+                SonicShredderParticleOptions.TYPE = type;
+                return type;
+            });
+
     public static void register(IEventBus bus){
         PARTICLES.register(bus);
     }

@@ -25,8 +25,6 @@ public class RingParticleOptions implements ParticleOptions {
         this.rotSpeed = rotSpeed;
     }
     public static Codec<RingParticleOptions> codec(ParticleType<RingParticleOptions> type) {
-        // This is needed if you want to set the static TYPE field, though it's usually set during registration.
-        // CustomParticleOptions.TYPE = type; // Optional: ensure TYPE is set if needed elsewhere.
         return RecordCodecBuilder.create(instance -> instance.group(
                 Codec.FLOAT.fieldOf("quad_size").forGetter(o -> o.quadSize),
                 Codec.INT.fieldOf("lifetime").forGetter(o -> o.lifetime),

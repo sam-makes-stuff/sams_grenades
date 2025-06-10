@@ -267,15 +267,12 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
             System.out.println(box);
             List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, box);
             for(LivingEntity e : entities){
-                System.out.println("found entity");
                 double xRel = e.getX() - this.getBlockX();
                 double zRel = e.getZ() - this.getBlockZ();
                 if(xRel * xRel + zRel * zRel <= radius * radius){
-                    System.out.println("in range");
                     DamageSource damageSource = new DamageSource(laserDamage, this.getOwner());
                     float damage = 2.0f;
                     if(e.hurt(damageSource, damage)){
-                        System.out.println("damaging");
                         e.invulnerableTime = 15;
                         e.setSecondsOnFire(5);
                         level.sendParticles(ParticleTypes.LAVA, e.getX(), e.getY(), e.getZ(),1, 0.0, 0.0, 0.0, 1);

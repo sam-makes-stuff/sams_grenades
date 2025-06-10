@@ -2,6 +2,7 @@ package net.sam.sams_grenades.entity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -9,6 +10,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -18,6 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -25,7 +33,10 @@ import net.sam.sams_grenades.item.ModItems;
 import net.sam.sams_grenades.networking.ModPackets;
 import net.sam.sams_grenades.networking.packet.S2CFlashbangPacket;
 import net.sam.sams_grenades.particle.ModParticles;
+import net.sam.sams_grenades.particle.RingParticleOptions;
+import net.sam.sams_grenades.particle.SonicShredderParticleOptions;
 import net.sam.sams_grenades.sound.ModSounds;
+import net.sam.sams_grenades.util.MiscUtils;
 import net.sam.sams_grenades.util.OrbitalLaserUtils;
 
 import java.util.List;
@@ -33,10 +44,10 @@ import java.util.List;
 public class SonicShredderEntity extends ThrowableItemProjectile{
 
     public static int maxBlasts = 3;
-    public static int timeBetweenBlasts = 40;
+    public static int timeBetweenBlasts = 50;
     public static int tunnelRadius = 3;
     public static int initialDelay = 60;
-    public static int initialBeatDelay = 40;
+    public static int initialBeatDelay = 35;
 
     public boolean activated = false;
     public int duration = 0;
@@ -74,19 +85,28 @@ public class SonicShredderEntity extends ThrowableItemProjectile{
             this.setDeltaMovement(this.getDeltaMovement().scale(1.0/0.99));
             if(this.activated){
                 this.setDeltaMovement(Vec3.ZERO);
-                this.hasImpulse = false;
+                exhaustParticle((float) this.finalXVel, (float) this.finalYVel, (float) this.finalZVel);
                 if(duration >= blasts * timeBetweenBlasts + initialDelay){
                     blast();
                 }
                 if(duration >= beats * timeBetweenBlasts + initialBeatDelay){
                     beat();
                 }
+                duration++;
             }
 
             if(blasts >= maxBlasts){
+                this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GHAST_DEATH, SoundSource.PLAYERS, 2.0F, 0.5F );
                 this.discard();
             }
-            duration++;
+        }
+    }
+
+    public void exhaustParticle(float x, float y, float z){
+        if(this.level() instanceof ServerLevel serverLevel){
+            double speed = 0.1;
+            SonicShredderParticleOptions options = new SonicShredderParticleOptions(-x * speed,-y * speed,-z * speed);
+            serverLevel.sendParticles(options,this.getX(), this.getY(), this.getZ(), 5, 0.05,0.05,0.05,0);
         }
     }
 
@@ -96,30 +116,33 @@ public class SonicShredderEntity extends ThrowableItemProjectile{
 
     @Override
     protected void onHitBlock(BlockHitResult result){
-        Vec3 lastVel = this.getDeltaMovement();
+        super.onHitBlock(result);
+        Vec3 vec3 = result.getLocation().subtract(this.getX(), this.getY(), this.getZ());
+        this.setDeltaMovement(vec3);
+        Vec3 vec31 = vec3.normalize().scale((double)0.05F);
+        this.setPosRaw(this.getX() - vec31.x, this.getY() - vec31.y, this.getZ() - vec31.z);
+        this.hasImpulse = false;
+        this.activated = true;
+        Vec3 lastVel = this.getDeltaMovement().normalize();
         this.finalXVel = lastVel.x;
         this.finalYVel = lastVel.y;
         this.finalZVel = lastVel.z;
-        super.onHitBlock(result);
-        this.activated = true;
-        this.setDeltaMovement(Vec3.ZERO);
-        this.hasImpulse = false;
     }
 
     public void blast(){
         blasts++;
-        Vec3 finalVel = new Vec3(finalXVel,finalYVel,finalZVel).normalize();
+        Vec3 finalVel = new Vec3(finalXVel,finalYVel,finalZVel);
         if(this.level() instanceof ServerLevel serverLevel){
             BlockHitResult hitResult = this.level().clip(new ClipContext(
                     this.position(),
-                    this.position().add(finalVel.scale(999)),
+                    this.position().add(finalVel.scale(30)),
                     ClipContext.Block.COLLIDER,
                     ClipContext.Fluid.WATER,
                     this
             ));
             if(hitResult.getType() != HitResult.Type.MISS){
                 BlockPos hitPos = hitResult.getBlockPos();
-                this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, 2.0F, 1.0F );
+                this.level().playSound(null, hitPos.getX(), hitPos.getY(), hitPos.getZ(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, 2.0F, 1.0F );
 
                 for(int i = -tunnelRadius; i <= tunnelRadius; i++){
                     for(int j = -tunnelRadius; j <= tunnelRadius; j++){
@@ -139,6 +162,13 @@ public class SonicShredderEntity extends ThrowableItemProjectile{
                         }
                     }
                 }
+            }
+
+            List<LivingEntity> entities = MiscUtils.getLivingEntitiesInRange(this.blockPosition(), tunnelRadius + 1, serverLevel);
+            for(LivingEntity e : entities){
+                DamageSource damageSource = serverLevel.damageSources().sonicBoom(this.getOwner());
+                float damage = 20.0f;
+                e.hurt(damageSource, damage);
             }
         }
     }
@@ -168,7 +198,7 @@ public class SonicShredderEntity extends ThrowableItemProjectile{
 
     public void beat(){
         beats++;
-        Vec3 finalVel = new Vec3(finalXVel,finalYVel,finalZVel).normalize();
+        Vec3 finalVel = new Vec3(finalXVel,finalYVel,finalZVel);
         if(this.level() instanceof ServerLevel serverLevel){
             serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.PLAYERS, 2.0F, 1.0F );
             BlockHitResult hitResult = this.level().clip(new ClipContext(
@@ -185,7 +215,7 @@ public class SonicShredderEntity extends ThrowableItemProjectile{
                 Vec3 towards = (this.position().subtract(new Vec3(hitPos.getX(), hitPos.getY(), hitPos.getZ()))).normalize();
                 int particles = (int)(dist / distBetweenParticle);
                 for(int i = 0; i <= particles; i++){
-                    Vec3 summonPos = this.position().add(towards.scale(-i));
+                    Vec3 summonPos = this.position().add(towards.scale(-i * distBetweenParticle));
                     serverLevel.sendParticles(ParticleTypes.SONIC_BOOM, summonPos.x, summonPos.y, summonPos.z, 1, 0, 0 ,0, 0);
                 }
             }

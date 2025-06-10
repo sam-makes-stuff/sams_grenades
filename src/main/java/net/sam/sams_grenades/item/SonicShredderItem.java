@@ -44,7 +44,6 @@ public class SonicShredderItem extends Item {
     public void releaseUsing(ItemStack pStack, Level pLevel, LivingEntity pEntityLiving, int pTimeLeft) {
 
         if (pEntityLiving instanceof Player player) {
-            int useTime  = this.getUseDuration(pStack) - pTimeLeft;
 
             if (!pLevel.isClientSide) {
                 pLevel.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SNOWBALL_THROW, SoundSource.PLAYERS, 1.0F, 0.2F);
