@@ -48,11 +48,13 @@ public class SonicShredderEntity extends ThrowableItemProjectile{
     public static int tunnelRadius = 3;
     public static int initialDelay = 60;
     public static int initialBeatDelay = 35;
+    public static int maxTimeout = 600;
 
     public boolean activated = false;
     public int duration = 0;
     public int blasts = 0;
     public int beats = 0;
+    public int timeout = 0;
 
     public double finalXVel = 0;
     public double finalYVel = 0;
@@ -82,6 +84,11 @@ public class SonicShredderEntity extends ThrowableItemProjectile{
     public void tick(){
         super.tick();
         if(this.level() instanceof ServerLevel level){
+
+            timeout++;
+            if(timeout > maxTimeout){
+                this.discard();
+            }
             this.setDeltaMovement(this.getDeltaMovement().scale(1.0/0.99));
             if(this.activated){
                 this.setDeltaMovement(Vec3.ZERO);
@@ -178,6 +185,8 @@ public class SonicShredderEntity extends ThrowableItemProjectile{
         super.addAdditionalSaveData(pCompound);
         pCompound.putBoolean("activated", this.activated);
         pCompound.putInt("blasts", this.blasts);
+        pCompound.putInt("beats", this.beats);
+        pCompound.putInt("timeout", this.timeout);
         pCompound.putInt("duration", this.duration);
         pCompound.putDouble("finalXVel", this.finalXVel);
         pCompound.putDouble("finalYVel", this.finalYVel);
@@ -190,6 +199,8 @@ public class SonicShredderEntity extends ThrowableItemProjectile{
         super.readAdditionalSaveData(pCompound);
         this.activated = pCompound.getBoolean("activated");
         this.blasts = pCompound.getInt("blasts");
+        this.beats = pCompound.getInt("beats");
+        this.timeout = pCompound.getInt("timeout");
         this.duration = pCompound.getInt("duration");
         this.finalXVel = pCompound.getDouble("finalXVel");
         this.finalYVel = pCompound.getDouble("finalYVel");

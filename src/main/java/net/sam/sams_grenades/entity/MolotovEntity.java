@@ -16,6 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.sam.sams_grenades.item.ModItems;
@@ -55,7 +56,9 @@ public class MolotovEntity extends ThrowableItemProjectile{
 
                 if (dx * dx + dz * dz <= radius * radius) {
                     BlockPos above = pos.above();
-                    if (serverLevel.getBlockState(above).isAir()) {
+                    BlockState block = serverLevel.getBlockState(above);
+                    boolean replaceable = (!block.isSolid() && !block.liquid());
+                    if (replaceable) {
                         float ran = serverLevel.random.nextFloat();
                         if (ran < 0.8) {
                             serverLevel.setBlock(above, Blocks.FIRE.defaultBlockState(), 3);

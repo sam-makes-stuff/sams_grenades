@@ -103,7 +103,6 @@ public class FlashbangEntity extends ThrowableItemProjectile{
             if(!this.level().isClientSide()){
                 this.level().playSound(null, this.getX(), this.getY(), this.getZ(), ModSounds.FLASH_BUILDUP.get(), SoundSource.PLAYERS, 2.0F, 1.0F );
                 ModPackets.sendToAllClients(new S2CNewFlashbangFlashPacket(this.getId()));
-                System.out.println("SENDING PACKET!!");
             }
         }
 

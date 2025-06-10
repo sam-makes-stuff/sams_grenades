@@ -16,6 +16,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -88,8 +89,15 @@ public class GoonadeEntity extends ThrowableItemProjectile{
                 double dy = pos.getY() - center.getY();
                 if (dx * dx + dz * dz + dy * dy <= bounceRadius * bounceRadius) {
                     boolean explodable = (serverLevel.getBlockState(pos).getBlock().getExplosionResistance() < 1200 && !serverLevel.getBlockState(pos).isAir());
-                    boolean notSlime = (serverLevel.getBlockState(pos).is(Blocks.SLIME_BLOCK));
-                    if (explodable && !notSlime) {
+                    BlockState block = serverLevel.getBlockState(pos);
+                    boolean notConvertable = (block.is(Blocks.SLIME_BLOCK))
+                            || (block.is(Blocks.SLIME_BLOCK))
+                            || (block.is(Blocks.SOUL_FIRE))
+                            || (block.is(Blocks.FIRE))
+                            || (block.is(Blocks.SNOW))
+                            || (block.liquid())
+                            || (!block.isSolid());
+                    if (explodable && !notConvertable) {
                         serverLevel.setBlock(pos, Blocks.SLIME_BLOCK.defaultBlockState(), 3);
                     }
                 }
@@ -111,8 +119,18 @@ public class GoonadeEntity extends ThrowableItemProjectile{
 
                 if (dx * dx + dz * dz + dy * dy <= radius * radius) {
                     boolean explodable = (serverLevel.getBlockState(pos).getBlock().getExplosionResistance() < 1200 && !serverLevel.getBlockState(pos).isAir());
-                    boolean notSlime = (serverLevel.getBlockState(pos).is(Blocks.SLIME_BLOCK));
-                    if (explodable && !notSlime) {
+                    BlockState block = serverLevel.getBlockState(pos);
+                    boolean notConvertable = (block.is(Blocks.SLIME_BLOCK))
+                            || (block.is(Blocks.SLIME_BLOCK))
+                            || (block.is(Blocks.SOUL_FIRE))
+                            || (block.is(Blocks.FIRE))
+                            || (block.is(Blocks.SNOW))
+                            || (block.liquid())
+                            || (!block.isSolid());
+                    System.out.println(block.is(Blocks.SNOW));
+                    System.out.println(block.liquid());
+                    System.out.println(!block.isSolid());
+                    if (explodable && !notConvertable) {
                         serverLevel.setBlock(pos, Blocks.SLIME_BLOCK.defaultBlockState(), 3);
                     }
                 }
@@ -155,6 +173,11 @@ public class GoonadeEntity extends ThrowableItemProjectile{
     protected void onHitBlock(BlockHitResult result){
         super.onHitBlock(result);
 
+        Vec3 vec3 = result.getLocation().subtract(this.getX(), this.getY(), this.getZ());
+        this.setDeltaMovement(vec3);
+        Vec3 vec31 = vec3.normalize().scale((double)0.05F);
+        this.setPosRaw(this.getX() - vec31.x, this.getY() - vec31.y, this.getZ() - vec31.z);
+
         Vec3 vel = this.getDeltaMovement();
         Direction dir = result.getDirection();
         Vec3 newVel = Vec3.ZERO;
@@ -183,6 +206,7 @@ public class GoonadeEntity extends ThrowableItemProjectile{
             newVel = (vel.subtract(norm.scale(vel.dot(norm)).scale(2))).scale(bounciness);
             this.setDeltaMovement(newVel);
         }
+
         if(newVel.length() >= 0.02){
             this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.SLIME_DEATH, SoundSource.PLAYERS, 2.0F, 1.5F );
         }
