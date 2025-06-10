@@ -152,7 +152,7 @@ public class FlashbangEntity extends ThrowableItemProjectile{
             this.setDeltaMovement(newVel);
         }
         if(newVel.length() >= 0.02){
-            this.level().playSound((Player)null, this.getX(), this.getY(), this.getZ(), SoundEvents.ANVIL_PLACE, SoundSource.PLAYERS, 1.0F, 1.3F );
+            this.level().playSound((Player)null, this.getX(), this.getY(), this.getZ(), SoundEvents.DECORATED_POT_BREAK, SoundSource.PLAYERS, 2.0F, 2.0F );
         }
     }
 
