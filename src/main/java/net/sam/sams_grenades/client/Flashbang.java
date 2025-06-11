@@ -6,15 +6,23 @@ import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.model.*;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.EffectInstance;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -23,10 +31,12 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.MobEffectEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.common.Mod;
 import net.sam.sams_grenades.SamsGrenades;
+import net.sam.sams_grenades.effect.ModEffects;
 import net.sam.sams_grenades.entity.FlashbangEntity;
 import org.joml.Matrix4f;
 
@@ -42,7 +52,7 @@ public class Flashbang {
     //duration in ticks
     //fadetime in ticks
     private static LinkedList<double[]> flashSources = new LinkedList<>();
-    private static final List<FlashbangFlash> flashbangFlashes = new ArrayList<>();
+    private static List<FlashbangFlash> flashbangFlashes = new ArrayList<>();
     private static double currentIntensity;
     public static boolean isFlashed;
 
@@ -174,25 +184,45 @@ public class Flashbang {
         }
     }
 
+    public static void expireFlashbangFlash(int entityId){
+        for(FlashbangFlash f : flashbangFlashes){
+            if(f.attachedToId == entityId){
+                f.lifetime = 0;
+            }
+        }
+    }
 
     public static void addFlashbangFlash(int entityId){
         Entity e = Minecraft.getInstance().level.getEntity(entityId);
-        flashbangFlashes.add(new FlashbangFlash(e));
+        flashbangFlashes.add(new FlashbangFlash(entityId, e));
     }
 
+
     public static class FlashbangFlash {
+        //assume attached to flashbang entity
         public Entity attachedTo;
+        public int attachedToId;
         public Vec3 position;
         public float age = 0;
-        public final int lifetime = FlashbangEntity.flashBuildUpTime + 5;
+        public double xOffset = 0;
+        public double yOffset = 0.2;
+        public double zOffset = 0;
+        public boolean onMob = false;
+        public int lifetime = FlashbangEntity.flashBuildUpTime + 5;
         public static float baseSize = 32.0f;
         public static float maxSizeMult = 2.0f;
         public float size = baseSize;
         public float currentPartialTick = 0f;
         public float lastPartialTick = 0f;
-        public FlashbangFlash(Entity attachedTo) {
-            this.position = attachedTo.position();
+        public FlashbangFlash(int attachedToId, Entity attachedTo) {
             this.attachedTo = attachedTo;
+            this.attachedToId = attachedToId;
+            this.position = attachedTo.position();
+            //update values if attached to mob instead of flashbang
+            if(this.attachedTo instanceof LivingEntity e){
+                onMob = true;
+                this.lifetime = 99999;
+            }
         }
 
         public boolean update() {
@@ -200,7 +230,11 @@ public class Flashbang {
         }
 
         public void follow(float partialTick){
-            this.position = attachedTo.getPosition(partialTick).add(0, 0.2, 0);
+            Vec3 eyePos = attachedTo.getEyePosition().subtract(attachedTo.position());
+            xOffset = eyePos.x;
+            yOffset = eyePos.y;
+            zOffset = eyePos.z;
+            this.position = attachedTo.getPosition(partialTick).add(xOffset, yOffset, zOffset);
             currentPartialTick = partialTick;
             double timeDif;
             if(previousPartialTick > currentPartialTick){
@@ -209,7 +243,11 @@ public class Flashbang {
                 timeDif = (currentPartialTick - previousPartialTick); //ticks
             }
             this.age += timeDif / 4; //divide by 4 cos i think its ticking 4x but not sure kinda bandaid fix
-            this.size = baseSize * ((age/lifetime) * maxSizeMult);
+            if(this.onMob){
+                this.size = baseSize;
+            }else{
+                this.size = baseSize * ((age/lifetime) * maxSizeMult);
+            }
             //this.size = baseSize;
             //System.out.println(size);
             //System.out.println(age);
@@ -220,7 +258,13 @@ public class Flashbang {
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event){
-        flashbangFlashes.removeIf(flash -> flash.update());
+        List<FlashbangFlash> temp = new ArrayList<>();
+        for(FlashbangFlash f : flashbangFlashes){
+            if(!f.update()){
+                temp.add(f);
+            }
+        }
+        flashbangFlashes = temp;
     }
 
     @SubscribeEvent
@@ -237,6 +281,7 @@ public class Flashbang {
                 event.getCamera(),
                 event.getPartialTick()
         );
+
 
 //        for(double[] source : flashSources){
 //            Minecraft mc = Minecraft.getInstance();
@@ -260,13 +305,18 @@ public class Flashbang {
             Minecraft mc = Minecraft.getInstance();
             LocalPlayer player = mc.player;
             for (FlashbangFlash flash : flashbangFlashes) {
-                drawFlashAtPos(flash.position.x, flash.position.y, flash.position.z, player, mc, camera, poseStack, flash.size);
+                if(flash.onMob){
+                    drawFlashAtPos(flash.position.x, flash.position.y, flash.position.z, player, mc, camera, poseStack, flash.size, false);
+                }else{
+                    drawFlashAtPos(flash.position.x, flash.position.y, flash.position.z, player, mc, camera, poseStack, flash.size, true);
+                }
+
             }
             bufferSource.endBatch();
             RenderSystem.enableDepthTest();        });
     }
 
-    public static void drawFlashAtPos(double x, double y, double z, LocalPlayer player, Minecraft mc, Camera camera, PoseStack poseStack, float size){
+    public static void drawFlashAtPos(double x, double y, double z, LocalPlayer player, Minecraft mc, Camera camera, PoseStack poseStack, float size, boolean doDistanceScaling){
         double xRel = player.getX() - x;
         double yRel = player.getY() - y;
         double zRel = player.getZ() - z;
@@ -285,11 +335,16 @@ public class Flashbang {
             boolean transparent = !mc.level.getBlockState(hitResult.getBlockPos()).canOcclude();
             if(hitResult.getType() == HitResult.Type.MISS || transparent){
                 //System.out.println("show flash");
-                double fov = mc.options.fov().get();
-                double baseFov = 110.0;
-                double fovScale = fov / baseFov;
-                double distanceToNum = camera.getPosition().distanceTo(pos);
-                float scale = (float)(0.01 * distanceToNum * fovScale);
+                float scale;
+                if(doDistanceScaling){
+                    double fov = mc.options.fov().get();
+                    double baseFov = 110.0;
+                    double fovScale = fov / baseFov;
+                    double distanceToNum = camera.getPosition().distanceTo(pos);
+                    scale = (float)(0.01 * distanceToNum * fovScale);
+                }else{
+                    scale = 0.05f;
+                }
                 poseStack.pushPose();
                 poseStack.translate(pos.x - camPos.x, pos.y - camPos.y, pos.z - camPos.z);
                 poseStack.mulPose(Minecraft.getInstance().gameRenderer.getMainCamera().rotation());

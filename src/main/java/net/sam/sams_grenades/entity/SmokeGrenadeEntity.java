@@ -11,6 +11,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -141,6 +142,10 @@ public class SmokeGrenadeEntity extends ThrowableItemProjectile{
             Vec3 norm = new Vec3(0,0,-1);
             newVel = (vel.subtract(norm.scale(vel.dot(norm)).scale(2))).scale(bounciness);
             this.setDeltaMovement(newVel);
+        }
+
+        if(newVel.length() >= 0.02){
+            this.level().playSound((Player)null, this.getX(), this.getY(), this.getZ(), SoundEvents.DECORATED_POT_BREAK, SoundSource.PLAYERS, 2.0F, 2.0F );
         }
     }
 

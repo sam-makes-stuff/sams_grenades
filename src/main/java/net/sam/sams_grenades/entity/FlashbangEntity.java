@@ -6,6 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -18,6 +19,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.sam.sams_grenades.effect.ModEffects;
 import net.sam.sams_grenades.item.ModItems;
 import net.sam.sams_grenades.networking.ModPackets;
 import net.sam.sams_grenades.networking.packet.S2CFlashbangPacket;
@@ -86,6 +88,7 @@ public class FlashbangEntity extends ThrowableItemProjectile{
                 if(hitResult.getType() == HitResult.Type.MISS || transparent){
                     int duration = (int) (baseDuration * modifierFlash);
                     int fadeTime = (int) (baseFadeTime * modifierFade);
+                    e.addEffect(new MobEffectInstance(ModEffects.FLASHED.get(), duration + fadeTime - 5, 0, true, false, true));
                     if(e instanceof ServerPlayer p){
                         ModPackets.sendToPlayer(p, new S2CFlashbangPacket(1, duration, fadeTime, this.getX(), this.getY(), this.getZ()));
                     }

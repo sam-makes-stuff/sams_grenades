@@ -126,7 +126,7 @@ public class SonicShredderEntity extends ThrowableItemProjectile{
                     this.position(),
                     this.position().add(finalVel.scale(30)),
                     ClipContext.Block.COLLIDER,
-                    ClipContext.Fluid.WATER,
+                    ClipContext.Fluid.NONE,
                     this
             ));
             if(hitResult.getType() != HitResult.Type.MISS){
@@ -198,7 +198,7 @@ public class SonicShredderEntity extends ThrowableItemProjectile{
                     this.position(),
                     this.position().add(finalVel.scale(999)),
                     ClipContext.Block.COLLIDER,
-                    ClipContext.Fluid.WATER,
+                    ClipContext.Fluid.NONE,
                     this
             ));
             if(hitResult.getType() != HitResult.Type.MISS){

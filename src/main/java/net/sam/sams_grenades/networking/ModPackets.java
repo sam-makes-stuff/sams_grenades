@@ -65,6 +65,12 @@ public class ModPackets {
                 S2CNewFlashbangFlashPacket::decode,
                 S2CNewFlashbangFlashPacket::handle);
         id++;
+
+        INSTANCE.registerMessage(id, S2CExpireFlashbangFlashPacket.class,
+                S2CExpireFlashbangFlashPacket::encode,
+                S2CExpireFlashbangFlashPacket::decode,
+                S2CExpireFlashbangFlashPacket::handle);
+        id++;
     }
 
 

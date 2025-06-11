@@ -22,6 +22,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.sam.sams_grenades.effect.ModEffects;
 import net.sam.sams_grenades.item.ModItems;
+import net.sam.sams_grenades.sound.ModSounds;
 
 import java.util.List;
 
@@ -108,6 +109,7 @@ public class GoonadeEntity extends ThrowableItemProjectile{
 
     public void explode(){
         if (this.level() instanceof ServerLevel serverLevel) {
+            this.level().playSound(null, this.getX(), this.getY(), this.getZ(), ModSounds.GOONADE_EXPLODE.get(), SoundSource.PLAYERS, 2.0F, 1.0F );
             serverLevel.sendParticles(ParticleTypes.SNEEZE, this.getX(), this.getY(), this.getZ(), 100, 0, 0, 0, 0.5);
             BlockPos center = this.blockPosition();
             int radInt = (int) Math.floor(radius);
@@ -172,12 +174,6 @@ public class GoonadeEntity extends ThrowableItemProjectile{
     @Override
     protected void onHitBlock(BlockHitResult result){
         super.onHitBlock(result);
-
-        Vec3 vec3 = result.getLocation().subtract(this.getX(), this.getY(), this.getZ());
-        this.setDeltaMovement(vec3);
-        Vec3 vec31 = vec3.normalize().scale((double)0.05F);
-        this.setPosRaw(this.getX() - vec31.x, this.getY() - vec31.y, this.getZ() - vec31.z);
-
         Vec3 vel = this.getDeltaMovement();
         Direction dir = result.getDirection();
         Vec3 newVel = Vec3.ZERO;

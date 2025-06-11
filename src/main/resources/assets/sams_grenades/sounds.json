@@ -54,5 +54,13 @@
         "attenuation_distance": 32
       }
     ]
+  },
+  "goonade_explode": {
+    "sounds": [
+      {
+        "name": "sams_grenades:custom/goonade_explode",
+        "attenuation_distance": 32
+      }
+    ]
   }
 }
