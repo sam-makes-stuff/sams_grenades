@@ -17,7 +17,7 @@ import net.sam.sams_grenades.item.ModItems;
 
 public class MolotovEntity extends ThrowableItemProjectile{
 
-    public static float radius = 8.0f;
+    public static float radius = 5.0f;
 
     public MolotovEntity(EntityType<? extends ThrowableItemProjectile> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
