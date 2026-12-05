@@ -42,7 +42,8 @@ public class OrbitalLaserRenderer {
             double z = pos.getZ();
             //double y = camera.getEntity().level().getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ());
             Level level = camera.getEntity().level();
-            double y =  StrangeContraptionEntity.findHighestBlock(level, (int)x , (int) z).getY();
+            BlockPos top = StrangeContraptionEntity.findHighestBlock(level, (int)x , (int) z);
+            double y = top != null ? top.getY() : level.getMinBuildHeight();
             Vec3 camPos = camera.getPosition();
             poseStack.pushPose();
             poseStack.translate(x -camPos.x, y -camPos.y, z -camPos.z);

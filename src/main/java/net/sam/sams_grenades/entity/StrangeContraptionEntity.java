@@ -35,6 +35,8 @@ import net.sam.sams_grenades.particle.RingParticleOptions;
 import net.sam.sams_grenades.sound.ModSounds;
 import net.sam.sams_grenades.util.OrbitalLaserUtils;
 
+import org.jetbrains.annotations.Nullable;
+
 import java.util.List;
 
 public class StrangeContraptionEntity extends ThrowableItemProjectile{
@@ -243,7 +245,12 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
                         int x = laser.getX() + i;
                         int z = laser.getZ() + j;
                         BlockPos destroyPos = findHighestBlock(level, x,z);
-                        if(!(destroyPos.getY() < findHighestBlock(level, laser.getX(),laser.getZ()).getY())){
+                        if(destroyPos == null){
+                            continue; // column is entirely air, nothing to destroy
+                        }
+                        BlockPos centerTop = findHighestBlock(level, laser.getX(), laser.getZ());
+                        int centerY = centerTop != null ? centerTop.getY() : level.getMinBuildHeight();
+                        if(!(destroyPos.getY() < centerY)){
                             destroyBlockAtPos(level, destroyPos);
                         }
                     }
@@ -252,6 +259,11 @@ public class StrangeContraptionEntity extends ThrowableItemProjectile{
         }
     }
 
+    /**
+     * Scans down from the build limit for the first non-air block in the column.
+     * Returns null if the column is entirely air (e.g. over the void, or an unloaded chunk on the client).
+     */
+    @Nullable
     public static BlockPos findHighestBlock(Level level, int x, int z) {
         int topY = level.getMaxBuildHeight();
         int minY = level.getMinBuildHeight();
