@@ -36,6 +36,9 @@ public class ModSounds {
     public static final RegistryObject<SoundEvent> GOONADE_EXPLODE = SOUND_EVENTS.register("goonade_explode",
             () ->  SoundEvent.createVariableRangeEvent(new ResourceLocation(SamsGrenades.MOD_ID, "goonade_explode")));
 
+    public static final RegistryObject<SoundEvent> PARTY_HORN = SOUND_EVENTS.register("party_horn",
+            () ->  SoundEvent.createVariableRangeEvent(new ResourceLocation(SamsGrenades.MOD_ID, "party_horn")));
+
     // Call this from your main mod class's constructor
     public static void register(IEventBus eventBus) {
         SOUND_EVENTS.register(eventBus);

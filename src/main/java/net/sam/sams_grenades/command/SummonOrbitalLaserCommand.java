@@ -16,6 +16,7 @@ public class SummonOrbitalLaserCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("summonOrbitalLaser")
+                .requires(source -> source.hasPermission(2))
                 .then(Commands.argument("pos", Vec3Argument.vec3())
                 .executes(ctx -> {
                     try {

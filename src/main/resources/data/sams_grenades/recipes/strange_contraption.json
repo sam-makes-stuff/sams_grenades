@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    {
+      "type": "sams_grenades:fantasy_grenades_enabled"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "RER",
+    "ENE",
+    "RER"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:redstone_block"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "N": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "result": {
+    "item": "sams_grenades:strange_contraption",
+    "count": 1
+  }
+}

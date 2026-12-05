@@ -12,6 +12,7 @@ public class ScreenShakeCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("shakeScreen")
+                .requires(source -> source.hasPermission(2))
                 .then(Commands.argument("intensity", IntegerArgumentType.integer())
                 .then(Commands.argument("duration", IntegerArgumentType.integer())
                 .executes(ctx -> {

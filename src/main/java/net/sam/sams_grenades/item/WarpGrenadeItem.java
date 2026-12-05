@@ -27,6 +27,9 @@ public class WarpGrenadeItem extends Item {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level pLevel, Player pPlayer, InteractionHand pHand) {
+        if (!FantasyGrenades.isEnabled()) {
+            return FantasyGrenades.denyUse(pLevel, pPlayer, pHand);
+        }
 
         pLevel.playSound(null, pPlayer.getX(), pPlayer.getY(), pPlayer.getZ(), SoundEvents.ENDERMAN_AMBIENT, SoundSource.PLAYERS, 2.0F, 1.5F);
         ItemStack itemstack = pPlayer.getItemInHand(pHand);

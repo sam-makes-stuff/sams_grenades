@@ -11,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
@@ -39,9 +40,10 @@ public class OrbitalLaserRenderer {
             float partialTick = event.getPartialTick();
             double x = pos.getX();
             double z = pos.getZ();
-            double y = camera.getEntity().level().getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ());
+            //double y = camera.getEntity().level().getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ());
+            Level level = camera.getEntity().level();
+            double y =  StrangeContraptionEntity.findHighestBlock(level, (int)x , (int) z).getY();
             Vec3 camPos = camera.getPosition();
-
             poseStack.pushPose();
             poseStack.translate(x -camPos.x, y -camPos.y, z -camPos.z);
 
@@ -61,6 +63,7 @@ public class OrbitalLaserRenderer {
         }
         RenderSystem.enableBlend();
     }
+
 
     @SubscribeEvent
     public static void onRender(RenderGuiOverlayEvent.Post event) {

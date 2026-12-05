@@ -21,3 +21,6 @@ gradle-app.setting
 .classpath
 /.idea
 /run
+
+# Mod page description (kept local)
+/DESCRIPTION.md

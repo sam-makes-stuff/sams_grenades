@@ -14,6 +14,7 @@ public class ClearOrbitalLasersCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("clearOrbitalLasers")
+                .requires(source -> source.hasPermission(2))
                         .executes(ctx -> {
                             try {
                                 ServerPlayer player = ctx.getSource().getPlayerOrException();

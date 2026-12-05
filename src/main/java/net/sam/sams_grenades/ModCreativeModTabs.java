@@ -7,6 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
+import net.sam.sams_grenades.item.FantasyGrenades;
 import net.sam.sams_grenades.item.ModItems;
 
 public class ModCreativeModTabs {
@@ -17,15 +18,21 @@ public class ModCreativeModTabs {
             () -> CreativeModeTab.builder().icon(() -> new ItemStack(ModItems.HE_GRENADE.get()))
                     .title(Component.translatable("creativetab.sams_grenades_tab"))
                     .displayItems((pParameters, pOutput) -> {
+                        // Tactical grenades
                         pOutput.accept(ModItems.HE_GRENADE.get());
                         pOutput.accept(ModItems.SMOKE_GRENADE.get());
-                        pOutput.accept(ModItems.BLIZZARD_BOMB.get());
-                        pOutput.accept(ModItems.WARP_GRENADE.get());
-                        pOutput.accept(ModItems.STRANGE_CONTRAPTION.get());
                         pOutput.accept(ModItems.FLASHBANG.get());
-                        pOutput.accept(ModItems.GOONADE.get());
                         pOutput.accept(ModItems.MOLOTOV.get());
-                        pOutput.accept(ModItems.SONIC_SHREDDER.get());
+
+                        // Fantasy grenades
+                        if (FantasyGrenades.isEnabled()) {
+                            pOutput.accept(ModItems.BLIZZARD_BOMB.get());
+                            pOutput.accept(ModItems.WARP_GRENADE.get());
+                            pOutput.accept(ModItems.GOONADE.get());
+                            pOutput.accept(ModItems.SONIC_SHREDDER.get());
+                            pOutput.accept(ModItems.PARTY_POPPER.get());
+                            pOutput.accept(ModItems.STRANGE_CONTRAPTION.get());
+                        }
                     })
                     .build());
     public static void register (IEventBus eventBus){

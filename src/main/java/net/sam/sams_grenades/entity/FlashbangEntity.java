@@ -88,7 +88,7 @@ public class FlashbangEntity extends ThrowableItemProjectile{
                 if(hitResult.getType() == HitResult.Type.MISS || transparent){
                     int duration = (int) (baseDuration * modifierFlash);
                     int fadeTime = (int) (baseFadeTime * modifierFade);
-                    e.addEffect(new MobEffectInstance(ModEffects.FLASHED.get(), duration + fadeTime - 5, 0, true, false, true));
+                    e.addEffect(new MobEffectInstance(ModEffects.FLASHED.get(), duration, 0, true, false, true));
                     if(e instanceof ServerPlayer p){
                         ModPackets.sendToPlayer(p, new S2CFlashbangPacket(1, duration, fadeTime, this.getX(), this.getY(), this.getZ()));
                     }

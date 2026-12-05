@@ -61,4 +61,10 @@ public class ModEntities {
             () -> EntityType.Builder.<SonicShredderEntity>of(SonicShredderEntity::new, MobCategory.MISC)
                     .sized(0.1F, 0.1F)
                     .build("sonic_shredder"));
+
+    public static final RegistryObject<EntityType<PartyPopperEntity>> PARTY_POPPER = ENTITIES.register("party_popper",
+            () -> EntityType.Builder.<PartyPopperEntity>of(PartyPopperEntity::new, MobCategory.MISC)
+                    .sized(0.1F, 0.1F)
+                    .build("party_popper"));
+
 }

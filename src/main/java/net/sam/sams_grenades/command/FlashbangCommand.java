@@ -12,6 +12,7 @@ public class FlashbangCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("flashbang")
+                .requires(source -> source.hasPermission(2))
                 .then(Commands.argument("intensity", DoubleArgumentType.doubleArg())
                 .then(Commands.argument("duration", DoubleArgumentType.doubleArg())
                 .then(Commands.argument("fadeTime", DoubleArgumentType.doubleArg())

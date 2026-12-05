@@ -84,7 +84,7 @@ public class HEGrenadeItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("Explodes")
+        tooltip.add(Component.literal("Explodes, destroying blocks and dealing damage")
                 .withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal(String.format("Radius : %.1f", HEGrenadeEntity.radius))
                 .withStyle(ChatFormatting.GOLD));

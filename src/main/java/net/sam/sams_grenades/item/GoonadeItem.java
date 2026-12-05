@@ -28,6 +28,9 @@ public class GoonadeItem extends Item {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level pLevel, Player pPlayer, InteractionHand pHand) {
+        if (!FantasyGrenades.isEnabled()) {
+            return FantasyGrenades.denyUse(pLevel, pPlayer, pHand);
+        }
 
         pLevel.playSound(null, pPlayer.getX(), pPlayer.getY(), pPlayer.getZ(), SoundEvents.SLIME_ATTACK, SoundSource.PLAYERS, 2.0F, 1.4F);
         ItemStack itemstack = pPlayer.getItemInHand(pHand);

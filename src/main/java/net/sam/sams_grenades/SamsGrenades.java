@@ -5,6 +5,7 @@ import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.common.crafting.CraftingHelper;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -17,6 +18,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.sam.sams_grenades.command.CommandInit;
 import net.sam.sams_grenades.config.CommonConfig;
+import net.sam.sams_grenades.config.FantasyGrenadesEnabledCondition;
 import net.sam.sams_grenades.effect.ModEffects;
 import net.sam.sams_grenades.entity.ModEntities;
 import net.sam.sams_grenades.entity.renderer.SonicShredderRenderer;
@@ -52,6 +54,7 @@ public class SamsGrenades
         modEventBus.addListener(this::commonSetup);
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, CommonConfig.SPEC, "sams_grenades-common.toml");
+        CraftingHelper.register(FantasyGrenadesEnabledCondition.Serializer.INSTANCE);
 
         // Register ourselves for server and other game events we are interested in
         MinecraftForge.EVENT_BUS.register(this);
@@ -95,6 +98,7 @@ public class SamsGrenades
             EntityRenderers.register(ModEntities.GOONADE.get(), ThrownItemRenderer::new);
             EntityRenderers.register(ModEntities.MOLOTOV.get(), ThrownItemRenderer::new);
             EntityRenderers.register(ModEntities.SONIC_SHREDDER.get(), SonicShredderRenderer::new);
+            EntityRenderers.register(ModEntities.PARTY_POPPER.get(), ThrownItemRenderer::new);
         }
 
     }

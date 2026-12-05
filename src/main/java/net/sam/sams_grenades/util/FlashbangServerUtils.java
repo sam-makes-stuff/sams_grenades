@@ -29,6 +29,7 @@ public class FlashbangServerUtils {
     @SubscribeEvent
     public static void removeFlashedEntity(MobEffectEvent.Remove event){
         LivingEntity e = event.getEntity();
+        if(event.getEffectInstance() == null) return;
         if(event.getEffectInstance().getEffect() == ModEffects.FLASHED.get()){
             ModPackets.sendToAllClients(new S2CExpireFlashbangFlashPacket(e.getId()));
         }
@@ -37,6 +38,7 @@ public class FlashbangServerUtils {
     @SubscribeEvent
     public static void expiredFlashedEntity(MobEffectEvent.Expired event){
         LivingEntity e = event.getEntity();
+        if(event.getEffectInstance() == null) return;
         if(event.getEffectInstance().getEffect() == ModEffects.FLASHED.get()){
             ModPackets.sendToAllClients(new S2CExpireFlashbangFlashPacket(e.getId()));
         }

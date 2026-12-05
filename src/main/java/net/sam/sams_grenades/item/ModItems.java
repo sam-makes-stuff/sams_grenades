@@ -45,4 +45,7 @@ public class ModItems {
 
     public static final RegistryObject<Item> SONIC_SHREDDER = ITEMS.register("sonic_shredder",
             () -> new SonicShredderItem(new Item.Properties()));
+
+    public static final RegistryObject<Item> PARTY_POPPER = ITEMS.register("party_popper",
+            () -> new PartyPopperItem(new Item.Properties()));
 }

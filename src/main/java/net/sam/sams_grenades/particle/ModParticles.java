@@ -60,6 +60,18 @@ public class ModParticles {
                 return type;
             });
 
+    public static final RegistryObject<ParticleType<ConfettiParticleOptions>> CONFETTI_PARTICLE =
+            PARTICLES.register("confetti_particle", () -> {
+                ParticleType<ConfettiParticleOptions> type = new ParticleType<ConfettiParticleOptions>(false, ConfettiParticleOptions.DESERIALIZER) {
+                    @Override
+                    public Codec<ConfettiParticleOptions> codec() {
+                        return ConfettiParticleOptions.codec(this);
+                    }
+                };
+                ConfettiParticleOptions.TYPE = type;
+                return type;
+            });
+
     public static void register(IEventBus bus){
         PARTICLES.register(bus);
     }

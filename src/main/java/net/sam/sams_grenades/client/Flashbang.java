@@ -306,9 +306,9 @@ public class Flashbang {
             LocalPlayer player = mc.player;
             for (FlashbangFlash flash : flashbangFlashes) {
                 if(flash.onMob){
-                    drawFlashAtPos(flash.position.x, flash.position.y, flash.position.z, player, mc, camera, poseStack, flash.size, false);
+                    drawPingAtPos(flash.position.x, flash.position.y, flash.position.z, player, mc, camera, poseStack, flash.size, false);
                 }else{
-                    drawFlashAtPos(flash.position.x, flash.position.y, flash.position.z, player, mc, camera, poseStack, flash.size, true);
+                    drawPingAtPos(flash.position.x, flash.position.y, flash.position.z, player, mc, camera, poseStack, flash.size, true);
                 }
 
             }
@@ -316,7 +316,7 @@ public class Flashbang {
             RenderSystem.enableDepthTest();        });
     }
 
-    public static void drawFlashAtPos(double x, double y, double z, LocalPlayer player, Minecraft mc, Camera camera, PoseStack poseStack, float size, boolean doDistanceScaling){
+    public static void drawPingAtPos(double x, double y, double z, LocalPlayer player, Minecraft mc, Camera camera, PoseStack poseStack, float size, boolean doDistanceScaling){
         double xRel = player.getX() - x;
         double yRel = player.getY() - y;
         double zRel = player.getZ() - z;

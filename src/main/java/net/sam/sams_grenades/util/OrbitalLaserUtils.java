@@ -12,7 +12,7 @@ import net.sam.sams_grenades.networking.packet.S2CRemoveOrbitalLaserPacket;
 @Mod.EventBusSubscriber
 public class OrbitalLaserUtils {
 
-    public static final int radius = 16;
+    public static final int radius = 24;
 
     public static void summonOrbitalLaser(ServerLevel level, Vec3 pos){
 
