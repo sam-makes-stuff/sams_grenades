@@ -1,7 +1,9 @@
 package net.sam.sams_grenades.entity;
 
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
@@ -52,6 +54,12 @@ public class HEGrenadeEntity extends ThrowableItemProjectile{
         if (!this.level().isClientSide()) {
 
             this.level().explode(this, this.getX(), this.getY(), this.getZ(), radius, Level.ExplosionInteraction.TNT);
+            if (this.level() instanceof ServerLevel serverLevel) {
+                // Fast flame burst flying outward, plus a slower lingering fireball core and some embers
+                serverLevel.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY(), this.getZ(), 150, 1.5, 1.5, 1.5, radius / 80.0);
+                serverLevel.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY(), this.getZ(), 60, 2.0, 2.0, 2.0, 0.02);
+                serverLevel.sendParticles(ParticleTypes.LAVA, this.getX(), this.getY(), this.getZ(), 60, 1.0, 1.0, 1.0, 0.0);
+            }
             this.discard();
         }
     }
